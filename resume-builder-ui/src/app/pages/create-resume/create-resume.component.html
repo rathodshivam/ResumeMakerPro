@@ -1,0 +1,194 @@
+<div class="create-page">
+  <!-- Top bar -->
+  <nav class="top-bar">
+    <a class="logo" routerLink="/">
+      <span class="logo-icon"><span class="material-icons">description</span></span>
+      <span class="logo-text">Resume<span class="logo-accent">Pro</span></span>
+    </a>
+    <div class="stepper">
+      @for (step of [1, 2, 3]; track step) {
+        <div class="step" [class.active]="currentStep() >= step" [class.current]="currentStep() === step">
+          <div class="step-number">{{ step }}</div>
+          <span class="step-label">{{ step === 1 ? 'Name' : step === 2 ? 'Template' : 'Source' }}</span>
+        </div>
+        @if (step < 3) {
+          <div class="step-line" [class.active]="currentStep() > step"></div>
+        }
+      }
+    </div>
+    <div style="width: 150px;"></div>
+  </nav>
+
+  <!-- Step Content -->
+  <div class="step-content">
+    <!-- Step 1: Name -->
+    @if (currentStep() === 1) {
+      <div class="step-panel animate-fade-in-up">
+        <h1>Name your resume</h1>
+        <p class="step-desc">Give it a memorable name so you can find it later</p>
+        <div class="name-input-wrapper">
+          <span class="material-icons">edit</span>
+          <input
+            type="text"
+            [(ngModel)]="resumeName"
+            placeholder="e.g. Software Engineer - Google"
+            id="resume-name-input"
+            (keydown.enter)="nextStep()"
+            autofocus
+          />
+        </div>
+        <button class="btn-primary btn-lg" (click)="nextStep()" [disabled]="!resumeName.trim()">
+          Continue
+          <span class="material-icons">arrow_forward</span>
+        </button>
+      </div>
+    }
+
+    <!-- Step 2: Template -->
+    @if (currentStep() === 2) {
+      <div class="step-panel animate-fade-in-up">
+        <h1>Choose a template</h1>
+        <p class="step-desc">Pick a design that matches your style. You can change it anytime.</p>
+        <div class="templates-grid">
+          @for (tpl of templates; track tpl.id) {
+            <div class="template-card" [class.selected]="selectedTemplate() === tpl.id" (click)="selectTemplate(tpl.id)">
+              <div class="template-preview" [style.border-top-color]="tpl.color">
+                <div class="preview-header" [style.background]="tpl.color + '15'">
+                  <div class="preview-circle" [style.background]="tpl.color"></div>
+                  <div class="preview-lines">
+                    <div class="preview-line" [style.background]="tpl.color + '40'" style="width: 70%;"></div>
+                    <div class="preview-line" [style.background]="tpl.color + '25'" style="width: 50%;"></div>
+                  </div>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-line"></div>
+                  <div class="preview-line" style="width: 90%;"></div>
+                  <div class="preview-line" style="width: 80%;"></div>
+                  <div class="preview-spacer"></div>
+                  <div class="preview-line" style="width: 95%;"></div>
+                  <div class="preview-line" style="width: 70%;"></div>
+                </div>
+              </div>
+              <div class="template-info">
+                <span class="material-icons" [style.color]="tpl.color">{{ tpl.icon }}</span>
+                <div>
+                  <h3>{{ tpl.name }}</h3>
+                  <p>{{ tpl.description }}</p>
+                </div>
+              </div>
+              @if (selectedTemplate() === tpl.id) {
+                <div class="selected-badge">
+                  <span class="material-icons">check_circle</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <div class="step-actions">
+          <button class="btn-secondary" (click)="prevStep()">
+            <span class="material-icons">arrow_back</span>
+            Back
+          </button>
+          <button class="btn-primary btn-lg" (click)="nextStep()">
+            Continue
+            <span class="material-icons">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Step 3: Source -->
+    @if (currentStep() === 3) {
+      <div class="step-panel animate-fade-in-up">
+        <h1>Where's your data?</h1>
+        <p class="step-desc">Choose a source to populate your resume, or start fresh.</p>
+        <div class="sources-grid">
+          @for (src of sources; track src.id) {
+            <div class="source-card" [class.selected]="selectedSource() === src.id" (click)="selectSource(src.id)">
+              <div class="source-icon">
+                <span class="material-icons">{{ src.icon }}</span>
+              </div>
+              <div class="source-info">
+                <h3>{{ src.name }}</h3>
+                <p>{{ src.description }}</p>
+              </div>
+              @if (selectedSource() === src.id) {
+                <span class="material-icons check-icon">check_circle</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Source-specific inputs -->
+        @if (getSelectedSource()?.needsUrl) {
+          <div class="source-input animate-fade-in">
+            <label>Enter {{ getSelectedSource()?.name }} URL</label>
+            <input type="url" [(ngModel)]="sourceUrl" [placeholder]="getSelectedSource()?.placeholder || ''" />
+          </div>
+        }
+        @if (getSelectedSource()?.needsFile) {
+          <div class="source-input animate-fade-in">
+            <label>Upload your resume file</label>
+            <div class="file-upload" (click)="fileInput.click()">
+              <span class="material-icons">cloud_upload</span>
+              <span>{{ sourceFile ? sourceFile.name : 'Click to upload PDF or DOCX' }}</span>
+              <input #fileInput type="file" accept=".pdf,.docx,.doc" (change)="onFileSelected($event)" hidden />
+            </div>
+          </div>
+        }
+
+        <div class="step-actions">
+          <button class="btn-secondary" (click)="prevStep()">
+            <span class="material-icons">arrow_back</span>
+            Back
+          </button>
+          <button class="btn-primary btn-lg" (click)="startCreation()" [disabled]="!selectedSource()">
+            <span class="material-icons">rocket_launch</span>
+            Create Resume
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Parsing Modal -->
+  @if (showParsing()) {
+    <div class="parsing-overlay animate-fade-in">
+      <div class="parsing-modal animate-fade-in-scale">
+        @if (!parsingComplete()) {
+          <div class="parsing-spinner">
+            <div class="spinner-ring"></div>
+          </div>
+          <h2>Creating your resume...</h2>
+          <div class="parsing-steps">
+            @for (step of parsingSteps; track step.label; let i = $index) {
+              <div class="parsing-step" [class.active]="currentParsingStep() === i" [class.done]="step.done">
+                <div class="step-indicator">
+                  @if (step.done) {
+                    <span class="material-icons check">check_circle</span>
+                  } @else if (currentParsingStep() === i) {
+                    <div class="step-spinner"></div>
+                  } @else {
+                    <div class="step-dot"></div>
+                  }
+                </div>
+                <span>{{ step.label }}</span>
+              </div>
+            }
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width]="((currentParsingStep() + 1) / parsingSteps.length * 100) + '%'"></div>
+          </div>
+        } @else {
+          <div class="parsing-done animate-bounce-in">
+            <span class="material-icons done-icon">check_circle</span>
+            <h2>Your resume is ready!</h2>
+            <p>Redirecting to editor...</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

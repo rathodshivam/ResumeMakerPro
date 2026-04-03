@@ -1,0 +1,163 @@
+<div class="landing">
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-content">
+      <a class="logo" routerLink="/">
+        <span class="logo-icon">
+          <span class="material-icons">description</span>
+        </span>
+        <span class="logo-text">Resume<span class="logo-accent">Pro</span></span>
+      </a>
+      <div class="nav-actions">
+        @if (auth.isAuthenticated()) {
+          <button class="btn-ghost" (click)="goToDocuments()">
+            <span class="material-icons">folder</span>
+            My Documents
+          </button>
+          <button class="btn-ghost" (click)="auth.logout()">
+            <span class="material-icons">logout</span>
+            Logout
+          </button>
+        } @else {
+          <a class="btn-ghost" routerLink="/auth/login">Sign In</a>
+          <a class="btn-primary" routerLink="/auth/register">Get Started</a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="badge animate-fade-in">
+        <span class="material-icons">rocket_launch</span>
+        Build Your Future
+      </div>
+      <h1 class="hero-title animate-fade-in-up">
+        Create <span class="gradient-text">Stunning Resumes</span><br>
+        in Minutes
+      </h1>
+      <p class="hero-subtitle animate-fade-in-up animate-delay-1">
+        Professional resume builder with smart templates, multi-source import,
+        and real-time customization. Stand out from the crowd.
+      </p>
+      <div class="hero-actions animate-fade-in-up animate-delay-2">
+        <button class="btn-primary btn-lg" (click)="getStarted()" id="cta-build-resume">
+          <span class="material-icons">add_circle</span>
+          Build Your Resume
+          <span class="btn-shine"></span>
+        </button>
+        @if (auth.isAuthenticated()) {
+          <button class="btn-secondary btn-lg" (click)="goToDocuments()">
+            <span class="material-icons">folder_open</span>
+            My Documents
+          </button>
+        }
+      </div>
+      <div class="hero-stats animate-fade-in-up animate-delay-3">
+        <div class="stat">
+          <span class="stat-number">6</span>
+          <span class="stat-label">Templates</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">5+</span>
+          <span class="stat-label">Import Sources</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">PDF</span>
+          <span class="stat-label">Export</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating resume preview mockup -->
+    <div class="hero-visual animate-fade-in-up animate-delay-3">
+      <div class="resume-mockup">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-avatar"></div>
+            <div class="mockup-line w-80"></div>
+            <div class="mockup-line w-60"></div>
+            <div class="mockup-spacer"></div>
+            <div class="mockup-line w-90"></div>
+            <div class="mockup-line w-70"></div>
+            <div class="mockup-line w-85"></div>
+            <div class="mockup-spacer"></div>
+            <div class="mockup-line w-75"></div>
+            <div class="mockup-line w-90"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-line-title w-60"></div>
+            <div class="mockup-line w-100"></div>
+            <div class="mockup-line w-95"></div>
+            <div class="mockup-line w-80"></div>
+            <div class="mockup-spacer"></div>
+            <div class="mockup-line-title w-40"></div>
+            <div class="mockup-line w-100"></div>
+            <div class="mockup-line w-90"></div>
+            <div class="mockup-line w-85"></div>
+            <div class="mockup-spacer"></div>
+            <div class="mockup-line-title w-50"></div>
+            <div class="mockup-line w-100"></div>
+            <div class="mockup-line w-75"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="features-content">
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-subtitle">Powerful tools to create the perfect resume</p>
+      <div class="features-grid">
+        @for (feature of features; track feature.title; let i = $index) {
+          <div class="feature-card" [style.animation-delay]="i * 0.1 + 's'">
+            <div class="feature-icon">
+              <span class="material-icons">{{ feature.icon }}</span>
+            </div>
+            <h3 class="feature-title">{{ feature.title }}</h3>
+            <p class="feature-desc">{{ feature.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-content">
+      <h2>Ready to Build Your Resume?</h2>
+      <p>Join thousands of professionals who've landed their dream jobs</p>
+      <button class="btn-primary btn-lg" (click)="getStarted()">
+        <span class="material-icons">arrow_forward</span>
+        Get Started — It's Free
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span class="logo-text">Resume<span class="logo-accent">Pro</span></span>
+      <span class="footer-copy">© 2026 ResumePro. Built with ♥</span>
+    </div>
+  </footer>
+</div>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

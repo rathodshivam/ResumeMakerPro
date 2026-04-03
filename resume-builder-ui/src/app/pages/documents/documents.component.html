@@ -1,0 +1,98 @@
+<div class="documents-page">
+  <!-- Top bar -->
+  <nav class="top-bar">
+    <a class="logo" routerLink="/">
+      <span class="logo-icon"><span class="material-icons">description</span></span>
+      <span class="logo-text">Resume<span class="logo-accent">Pro</span></span>
+    </a>
+    <div class="nav-actions">
+      <span class="user-name">{{ auth.user()?.fullName }}</span>
+      <button class="btn-ghost" (click)="auth.logout()">
+        <span class="material-icons">logout</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="page-header">
+      <div>
+        <h1>My Documents</h1>
+        <p class="subtitle">{{ resumes().length }} resume{{ resumes().length !== 1 ? 's' : '' }}</p>
+      </div>
+      <a class="btn-primary" routerLink="/create">
+        <span class="material-icons">add</span>
+        New Resume
+      </a>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-grid">
+        @for (i of [1,2,3]; track i) {
+          <div class="skeleton-card">
+            <div class="skeleton-preview"></div>
+            <div class="skeleton-info">
+              <div class="skeleton-line w-70"></div>
+              <div class="skeleton-line w-50"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (resumes().length === 0) {
+      <div class="empty-state">
+        <span class="material-icons empty-icon">description</span>
+        <h2>No resumes yet</h2>
+        <p>Create your first professional resume in minutes</p>
+        <a class="btn-primary btn-lg" routerLink="/create">
+          <span class="material-icons">add_circle</span>
+          Create Your First Resume
+        </a>
+      </div>
+    } @else {
+      <div class="resumes-grid">
+        @for (resume of resumes(); track resume.id) {
+          <div class="resume-card" (click)="editResume(resume.id!)">
+            <div class="card-preview" [style.border-top-color]="getTemplateColor(resume.templateId)">
+              <div class="preview-mock">
+                <div class="mock-header" [style.background]="getTemplateColor(resume.templateId) + '15'">
+                  <div class="mock-circle" [style.background]="getTemplateColor(resume.templateId)"></div>
+                  <div class="mock-lines">
+                    <div class="mock-line" style="width: 60%;"></div>
+                    <div class="mock-line" style="width: 40%;"></div>
+                  </div>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-line"></div>
+                  <div class="mock-line" style="width: 85%;"></div>
+                  <div class="mock-line" style="width: 70%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">{{ resume.name }}</h3>
+              <div class="card-meta">
+                <span class="template-badge" [style.color]="getTemplateColor(resume.templateId)">
+                  {{ getTemplateName(resume.templateId) }}
+                </span>
+                <span class="card-date">{{ formatDate(resume.updatedAt) }}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="card-action" title="Edit" (click)="editResume(resume.id!); $event.stopPropagation()">
+                <span class="material-icons">edit</span>
+              </button>
+              <button class="card-action" title="Duplicate" (click)="duplicateResume(resume.id!, $event)">
+                <span class="material-icons">content_copy</span>
+              </button>
+              <button class="card-action danger" title="Delete" (click)="deleteResume(resume.id!, $event)">
+                <span class="material-icons">delete_outline</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

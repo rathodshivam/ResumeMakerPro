@@ -1,0 +1,91 @@
+<div class="auth-page">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="auth-card animate-fade-in-up">
+    <a class="logo" routerLink="/">
+      <span class="logo-icon">
+        <span class="material-icons">description</span>
+      </span>
+      <span class="logo-text">Resume<span class="logo-accent">Pro</span></span>
+    </a>
+
+    <h1>Create your account</h1>
+    <p class="auth-subtitle">Start building your professional resume today</p>
+
+    @if (error()) {
+      <div class="error-banner">
+        <span class="material-icons">error_outline</span>
+        {{ error() }}
+      </div>
+    }
+
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="register-fullname"
+          [(ngModel)]="fullName"
+          name="fullName"
+          placeholder="John Doe"
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="register-email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="register-password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Min 6 characters"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="register-confirm-password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          placeholder="••••••••"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button type="submit" class="btn-primary btn-full" [disabled]="loading()" id="register-submit">
+        @if (loading()) {
+          <span class="spinner"></span>
+          Creating account...
+        } @else {
+          <span class="material-icons">person_add</span>
+          Create Account
+        }
+      </button>
+    </form>
+
+    <p class="auth-link">
+      Already have an account? <a routerLink="/auth/login">Sign in</a>
+    </p>
+  </div>
+</div>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: resume-builder-api
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/resumepro
+      auto-index-creation: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: 1f8a3d6e9c2b5a7f0d4e8b1c3a6f9d2e5b8c1a4f7d0e3b6c9a2f5d8e1b4c7a0d3f6e9b2c5a8d1e4f7b0c3a6d9e2f5b8
+    access-token-expiration: 86400000
+    refresh-token-expiration: 604800000
+
+logging:
+  level:
+    com.resumepro: DEBUG
+    org.springframework.security: DEBUG

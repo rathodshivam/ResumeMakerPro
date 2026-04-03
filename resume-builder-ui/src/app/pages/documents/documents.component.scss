@@ -1,0 +1,263 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.documents-page {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+// Top bar
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-sticky;
+  @include glass(0.7);
+  border-bottom: 1px solid $glass-border;
+  padding: $space-4 $space-6;
+  @include flex-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+}
+
+.logo-icon {
+  @include flex-center;
+  width: 36px; height: 36px;
+  background: $accent-gradient;
+  border-radius: $radius-sm;
+  .material-icons { color: white; font-size: 20px; }
+}
+
+.logo-text {
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $text-primary;
+}
+
+.logo-accent { @include gradient-text; }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.user-name {
+  font-size: $text-sm;
+  color: $text-secondary;
+}
+
+.btn-ghost {
+  @include button-ghost;
+}
+
+// Content
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px $space-6 $space-16;
+}
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $space-8;
+
+  h1 {
+    font-family: $font-display;
+    font-size: $text-2xl;
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: $text-sm;
+    margin-top: $space-1;
+  }
+}
+
+.btn-primary {
+  @include button-primary;
+  text-decoration: none;
+}
+
+.btn-lg {
+  padding: $space-4 $space-8;
+  font-size: $text-base;
+}
+
+// Resume grid
+.resumes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-6;
+}
+
+.resume-card {
+  @include card;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card-preview {
+  border-top: 3px solid;
+  background: white;
+  padding: $space-4;
+  min-height: 160px;
+}
+
+.preview-mock {
+  .mock-header {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-2;
+    border-radius: $radius-sm;
+    margin-bottom: $space-3;
+  }
+  .mock-circle {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .mock-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mock-line {
+    height: 5px;
+    background: #e0e0ea;
+    border-radius: 3px;
+    width: 100%;
+  }
+  .mock-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.card-info {
+  padding: $space-4;
+  background: $bg-card;
+}
+
+.card-title {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  @include truncate;
+  margin-bottom: $space-2;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.template-badge {
+  font-size: $text-xs;
+  font-weight: $font-medium;
+}
+
+.card-date {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.card-actions {
+  display: flex;
+  border-top: 1px solid $border-color;
+  background: $bg-card;
+}
+
+.card-action {
+  flex: 1;
+  @include flex-center;
+  padding: $space-3;
+  border: none;
+  background: none;
+  color: $text-muted;
+  cursor: pointer;
+  transition: all $transition-fast;
+  .material-icons { font-size: 18px; }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: $text-primary;
+  }
+
+  &.danger:hover { color: $error; }
+
+  & + & { border-left: 1px solid $border-color; }
+}
+
+// Loading skeletons
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-6;
+}
+
+.skeleton-card {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid $border-color;
+}
+
+.skeleton-preview {
+  height: 160px;
+  background: linear-gradient(90deg, $bg-tertiary 25%, $bg-elevated 50%, $bg-tertiary 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-info {
+  padding: $space-4;
+  background: $bg-card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.skeleton-line {
+  height: 12px;
+  background: $bg-tertiary;
+  border-radius: $radius-sm;
+  &.w-70 { width: 70%; }
+  &.w-50 { width: 50%; }
+}
+
+// Empty state
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-24 $space-8;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 72px;
+    color: $text-muted;
+    opacity: 0.3;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-size: $text-xl;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: $text-sm;
+    margin-bottom: $space-4;
+  }
+}

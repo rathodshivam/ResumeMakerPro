@@ -1,0 +1,140 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.auth-page {
+  min-height: 100vh;
+  @include flex-center;
+  position: relative;
+  padding: $space-6;
+}
+
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(99, 102, 241, 0.15);
+    top: 10%; right: 20%;
+  }
+  .orb-2 {
+    width: 350px; height: 350px;
+    background: rgba(139, 92, 246, 0.12);
+    bottom: 10%; left: 20%;
+    animation-delay: 3s;
+  }
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  @include glass(0.6);
+  border-radius: $radius-xl;
+  padding: $space-10 $space-8;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+  margin-bottom: $space-8;
+}
+
+.logo-icon {
+  @include flex-center;
+  width: 40px; height: 40px;
+  background: $accent-gradient;
+  border-radius: $radius-md;
+  .material-icons { color: white; font-size: 22px; }
+}
+
+.logo-text {
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: $font-bold;
+  color: $text-primary;
+}
+
+.logo-accent { @include gradient-text; }
+
+h1 {
+  font-family: $font-display;
+  font-size: $text-2xl;
+  margin-bottom: $space-2;
+}
+
+.auth-subtitle {
+  color: $text-secondary;
+  font-size: $text-sm;
+  margin-bottom: $space-8;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: $radius-md;
+  color: $error;
+  font-size: $text-sm;
+  margin-bottom: $space-6;
+  .material-icons { font-size: 18px; }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  label {
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $text-secondary;
+  }
+  input { @include input-field; }
+}
+
+.btn-primary { @include button-primary; }
+.btn-full {
+  width: 100%;
+  padding: $space-4;
+  font-size: $text-base;
+}
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.auth-link {
+  margin-top: $space-6;
+  font-size: $text-sm;
+  color: $text-secondary;
+  a {
+    color: $accent-primary;
+    font-weight: $font-medium;
+    &:hover { text-decoration: underline; }
+  }
+}

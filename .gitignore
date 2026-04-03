@@ -1,0 +1,33 @@
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Maven
+resume-builder-api/target/
+*.jar
+*.war
+*.class
+
+# Angular / Node
+resume-builder-ui/node_modules/
+resume-builder-ui/dist/
+resume-builder-ui/.angular/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+*.env.local
+
+# Test scripts
+test-api.ps1

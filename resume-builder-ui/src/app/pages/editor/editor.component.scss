@@ -1,0 +1,736 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// Loading state
+.loading-screen {
+  min-height: 100vh;
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-4;
+  color: $text-secondary;
+  .spinner-ring {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(129, 140, 248, 0.2);
+    border-top-color: $accent-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+// Layout
+.editor-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg-primary;
+}
+
+// Toolbar
+.toolbar {
+  height: 56px;
+  @include glass(0.8);
+  border-bottom: 1px solid $glass-border;
+  @include flex-between;
+  padding: 0 $space-4;
+  flex-shrink: 0;
+  z-index: $z-sticky;
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.logo-mini {
+  @include flex-center;
+  width: 36px; height: 36px;
+  background: $accent-gradient;
+  border-radius: $radius-sm;
+  text-decoration: none;
+  .material-icons { color: white; font-size: 20px; }
+}
+
+.resume-name-input {
+  background: none;
+  border: 1px solid transparent;
+  color: $text-primary;
+  font-size: $text-base;
+  font-weight: $font-semibold;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  outline: none;
+  transition: all $transition-fast;
+  max-width: 250px;
+
+  &:focus {
+    border-color: $border-accent;
+    background: $bg-tertiary;
+  }
+}
+
+.save-status {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $text-xs;
+  color: $text-muted;
+  .material-icons { font-size: 14px; }
+  .spin-icon { animation: spin 1s linear infinite; }
+}
+
+.tool-btn {
+  @include button-ghost;
+  padding: $space-2;
+  border-radius: $radius-sm;
+  .material-icons { font-size: 20px; }
+
+  &.primary {
+    background: $accent-gradient;
+    color: white;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    &:hover { box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); }
+  }
+}
+
+.btn-label {
+  font-size: $text-sm;
+  font-weight: $font-medium;
+}
+
+.zoom-label {
+  font-size: $text-xs;
+  color: $text-muted;
+  min-width: 36px;
+  text-align: center;
+}
+
+.tool-divider {
+  width: 1px;
+  height: 24px;
+  background: $border-color;
+  margin: 0 $space-1;
+}
+
+// Editor Body
+.editor-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+// Sidebar
+.sidebar {
+  width: 280px;
+  display: flex;
+  flex-shrink: 0;
+  border-right: 1px solid $border-color;
+  background: $bg-secondary;
+}
+
+.sidebar-tabs {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid $border-color;
+  background: $bg-primary;
+  padding: $space-2 0;
+}
+
+.sidebar-tab {
+  @include flex-center;
+  flex-direction: column;
+  gap: 2px;
+  padding: $space-3 $space-2;
+  color: $text-muted;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all $transition-fast;
+  position: relative;
+
+  .material-icons { font-size: 22px; }
+  .tab-label { font-size: 9px; font-weight: $font-medium; }
+
+  &:hover {
+    color: $text-secondary;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &.active {
+    color: $accent-primary;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: $accent-primary;
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  @include scrollbar;
+}
+
+.tab-panel {
+  padding: $space-5;
+}
+
+.panel-title {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  margin-bottom: $space-4;
+  color: $text-primary;
+}
+
+.panel-hint {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-bottom: $space-4;
+}
+
+// Template list
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.template-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $text-primary;
+  cursor: pointer;
+  font-size: $text-sm;
+  transition: all $transition-fast;
+
+  .tpl-color {
+    width: 6px;
+    height: 28px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .check { color: $accent-primary; font-size: 18px; margin-left: auto; }
+
+  &:hover { background: $bg-tertiary; }
+  &.active {
+    border-color: $accent-primary;
+    background: rgba(129, 140, 248, 0.05);
+  }
+}
+
+// Section list
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.section-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover { background: $bg-tertiary; }
+  &.active {
+    background: rgba(129, 140, 248, 0.08);
+    border-left: 3px solid $accent-primary;
+  }
+  &.hidden-section { opacity: 0.5; }
+}
+
+.section-name {
+  font-size: $text-sm;
+  @include truncate;
+  flex: 1;
+}
+
+.section-actions {
+  display: flex;
+  gap: $space-1;
+}
+
+.icon-btn {
+  @include flex-center;
+  width: 28px; height: 28px;
+  border: none;
+  background: none;
+  color: $text-muted;
+  cursor: pointer;
+  border-radius: $radius-sm;
+  .material-icons { font-size: 18px; }
+  &:hover { background: rgba(255,255,255,0.05); color: $text-primary; }
+  &.danger:hover { color: $error; }
+}
+
+// Add section
+.add-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.add-section-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $text-primary;
+  cursor: pointer;
+  text-align: left;
+  transition: all $transition-fast;
+
+  .material-icons { font-size: 20px; color: $accent-primary; }
+
+  strong { font-size: $text-sm; display: block; }
+  small { font-size: $text-xs; color: $text-muted; }
+
+  .add-icon { margin-left: auto; color: $text-muted; font-size: 18px; }
+
+  &:hover {
+    border-color: $border-accent;
+    background: rgba(129, 140, 248, 0.03);
+  }
+}
+
+.custom-section-add {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-2;
+  .custom-input {
+    @include input-field;
+    flex: 1;
+    padding: $space-2 $space-3;
+    font-size: $text-sm;
+  }
+  .add-btn {
+    @include flex-center;
+    width: 40px;
+    background: $accent-gradient;
+    border: none;
+    border-radius: $radius-md;
+    color: white;
+    cursor: pointer;
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+}
+
+// Reorder
+.reorder-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.reorder-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  background: $bg-tertiary;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  cursor: move;
+  font-size: $text-sm;
+  transition: box-shadow $transition-fast;
+
+  .drag-handle { color: $text-muted; font-size: 18px; cursor: grab; }
+
+  &:active { box-shadow: $shadow-md; }
+}
+
+.cdk-drag-preview {
+  box-shadow: $shadow-lg;
+  border-radius: $radius-md;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+// Design tab
+.design-group {
+  margin-bottom: $space-5;
+
+  label {
+    display: block;
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    color: $text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  select {
+    @include input-field;
+    cursor: pointer;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: $accent-primary;
+  }
+}
+
+.color-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.color-preset {
+  @include flex-center;
+  width: 32px; height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  transition: all $transition-fast;
+
+  .color-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+  }
+
+  &:hover { border-color: rgba(255, 255, 255, 0.2); }
+}
+
+.color-input-row {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+
+  input[type="color"] {
+    width: 40px; height: 36px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    background: none;
+    padding: 2px;
+  }
+
+  .color-text {
+    @include input-field;
+    flex: 1;
+    font-family: $font-mono;
+    font-size: $text-sm;
+  }
+}
+
+.btn-full-width {
+  @include button-secondary;
+  width: 100%;
+  justify-content: center;
+  margin-top: $space-4;
+}
+
+// Forms Panel
+.forms-panel {
+  width: 380px;
+  flex-shrink: 0;
+  border-right: 1px solid $border-color;
+  overflow-y: auto;
+  @include scrollbar;
+  background: $bg-secondary;
+}
+
+.form-container {
+  padding: $space-5;
+}
+
+.form-header {
+  margin-bottom: $space-5;
+}
+
+.section-title-input {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 2px solid $border-color;
+  color: $text-primary;
+  font-size: $text-lg;
+  font-weight: $font-semibold;
+  padding: $space-2 0;
+  outline: none;
+  transition: border-color $transition-fast;
+
+  &:focus { border-bottom-color: $accent-primary; }
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  label {
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    color: $text-secondary;
+  }
+
+  input, textarea, select {
+    @include input-field;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+}
+
+.field-row {
+  display: flex;
+  gap: $space-3;
+  .field { flex: 1; }
+}
+
+.checkbox-field {
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-sm;
+    color: $text-secondary;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: $accent-primary;
+    }
+  }
+}
+
+// Entry cards
+.entries-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.entry-card {
+  background: $bg-tertiary;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.entry-header {
+  @include flex-between;
+}
+
+.entry-number {
+  @include flex-center;
+  width: 24px; height: 24px;
+  background: $accent-gradient;
+  color: white;
+  border-radius: 50%;
+  font-size: $text-xs;
+  font-weight: $font-bold;
+}
+
+.add-entry-btn {
+  @include button-secondary;
+  width: 100%;
+  justify-content: center;
+}
+
+// Skills form
+.skill-row {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+
+  .skill-name {
+    @include input-field;
+    flex: 1;
+  }
+
+  select {
+    @include input-field;
+    width: 130px;
+  }
+}
+
+// No selection state
+.no-selection {
+  height: 100%;
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-3;
+  color: $text-muted;
+  padding: $space-8;
+  text-align: center;
+
+  .material-icons { font-size: 48px; opacity: 0.3; }
+  h3 { font-size: $text-base; font-weight: $font-medium; }
+  p { font-size: $text-sm; }
+}
+
+// Preview Panel
+.preview-panel {
+  flex: 1;
+  overflow: auto;
+  @include scrollbar;
+  background: #2a2a3a;
+  @include flex-center;
+  padding: $space-8;
+}
+
+.preview-container {
+  transform-origin: top center;
+  transition: transform $transition-base;
+}
+
+// Resume Paper
+.resume-paper {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  color: #1a1a2e;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  font-size: var(--body-size, 12px);
+  line-height: var(--line-height, 1.5);
+  position: relative;
+}
+
+.resume-section {
+  margin-bottom: var(--section-spacing, 16px);
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: rgba(99, 102, 241, 0.2); }
+  &.active-section { border-color: rgba(99, 102, 241, 0.5); background: rgba(99, 102, 241, 0.03); }
+}
+
+// Resume styles
+.r-personal-info {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.r-name {
+  font-size: calc(var(--heading-size, 18px) * 1.6);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.r-job-title {
+  font-size: calc(var(--heading-size, 18px) * 0.85);
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.r-contact, .r-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: calc(var(--body-size, 12px) * 0.9);
+  color: #666;
+  flex-wrap: wrap;
+}
+
+.r-links {
+  margin-top: 4px;
+}
+
+.r-section {
+  margin-bottom: 4px;
+}
+
+.r-section-title {
+  font-size: var(--heading-size, 18px);
+  font-weight: 600;
+  border-bottom: 2px solid;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.r-entry {
+  margin-bottom: 10px;
+  &:last-child { margin-bottom: 0; }
+}
+
+.r-entry-header {
+  @include flex-between;
+  margin-bottom: 2px;
+}
+
+.r-entry-title {
+  font-weight: 600;
+  font-size: calc(var(--body-size, 12px) * 1.05);
+}
+
+.r-entry-company {
+  color: #555;
+}
+
+.r-entry-date {
+  font-size: calc(var(--body-size, 12px) * 0.9);
+  color: #777;
+  white-space: nowrap;
+}
+
+.r-entry-location {
+  font-size: calc(var(--body-size, 12px) * 0.9);
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.r-entry-desc {
+  font-size: var(--body-size, 12px);
+  color: #333;
+  white-space: pre-line;
+}
+
+.r-text {
+  font-size: var(--body-size, 12px);
+  color: #333;
+}
+
+.r-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.r-skill-tag {
+  padding: 3px 10px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: calc(var(--body-size, 12px) * 0.9);
+  font-weight: 500;
+}

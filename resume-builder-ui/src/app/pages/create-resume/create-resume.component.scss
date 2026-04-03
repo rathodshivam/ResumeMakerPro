@@ -1,0 +1,478 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.create-page {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+// Top bar with stepper
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-sticky;
+  @include glass(0.7);
+  border-bottom: 1px solid $glass-border;
+  padding: $space-4 $space-6;
+  @include flex-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+}
+
+.logo-icon {
+  @include flex-center;
+  width: 36px; height: 36px;
+  background: $accent-gradient;
+  border-radius: $radius-sm;
+  .material-icons { color: white; font-size: 20px; }
+}
+
+.logo-text {
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $text-primary;
+}
+
+.logo-accent { @include gradient-text; }
+
+// Stepper
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  opacity: 0.4;
+  transition: all $transition-base;
+
+  &.active { opacity: 1; }
+  &.current .step-number {
+    background: $accent-gradient;
+    color: white;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+}
+
+.step-number {
+  @include flex-center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: $bg-tertiary;
+  border: 1px solid $border-color;
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  transition: all $transition-base;
+}
+
+.step-label {
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: $text-secondary;
+}
+
+.step-line {
+  width: 40px;
+  height: 2px;
+  background: $border-color;
+  transition: background $transition-base;
+  &.active { background: $accent-primary; }
+}
+
+// Content area
+.step-content {
+  padding: 120px $space-6 $space-16;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.step-panel {
+  text-align: center;
+
+  h1 {
+    font-family: $font-display;
+    font-size: $text-3xl;
+    margin-bottom: $space-3;
+  }
+
+  .step-desc {
+    color: $text-secondary;
+    margin-bottom: $space-10;
+  }
+}
+
+// Name input
+.name-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  max-width: 500px;
+  margin: 0 auto $space-8;
+  @include glass(0.5);
+  border-radius: $radius-lg;
+  padding: $space-4 $space-5;
+  border: 1px solid $border-color;
+  transition: all $transition-base;
+
+  &:focus-within {
+    border-color: $accent-primary;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+  }
+
+  .material-icons {
+    color: $text-muted;
+    font-size: 22px;
+  }
+
+  input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: $text-primary;
+    font-size: $text-lg;
+    outline: none;
+    font-family: $font-primary;
+
+    &::placeholder { color: $text-muted; }
+  }
+}
+
+// Templates grid
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-5;
+  margin-bottom: $space-10;
+
+  @include responsive(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.template-card {
+  position: relative;
+  @include card;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+
+  &.selected {
+    border-color: $accent-primary;
+    box-shadow: $shadow-glow;
+  }
+}
+
+.template-preview {
+  border-top: 3px solid;
+  padding: $space-4;
+  background: white;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: $radius-sm;
+  margin-bottom: $space-3;
+}
+
+.preview-circle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.preview-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preview-line {
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0ea;
+  width: 100%;
+}
+
+.preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.preview-spacer { height: 8px; }
+
+.template-info {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4;
+  background: $bg-card;
+
+  .material-icons { font-size: 24px; }
+
+  h3 {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+  }
+
+  p {
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+}
+
+.selected-badge {
+  position: absolute;
+  top: $space-3;
+  right: $space-3;
+  .material-icons {
+    color: $accent-primary;
+    font-size: 24px;
+    filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.5));
+  }
+}
+
+// Sources grid
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-4;
+  margin-bottom: $space-8;
+
+  @include responsive(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.source-card {
+  @include card;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-4;
+  padding: $space-5;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+
+  &.selected {
+    border-color: $accent-primary;
+    background: rgba(129, 140, 248, 0.05);
+  }
+}
+
+.source-icon {
+  @include flex-center;
+  width: 44px; height: 44px;
+  background: rgba(129, 140, 248, 0.1);
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  .material-icons {
+    color: $accent-primary;
+    font-size: 22px;
+  }
+}
+
+.source-info {
+  h3 {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    margin-bottom: $space-1;
+  }
+  p {
+    font-size: $text-xs;
+    color: $text-muted;
+    line-height: $leading-relaxed;
+  }
+}
+
+.check-icon {
+  position: absolute;
+  top: $space-3;
+  right: $space-3;
+  color: $accent-primary;
+  font-size: 20px;
+}
+
+// Source input
+.source-input {
+  max-width: 500px;
+  margin: 0 auto $space-8;
+  text-align: left;
+
+  label {
+    display: block;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  input {
+    @include input-field;
+  }
+}
+
+.file-upload {
+  @include flex-center;
+  gap: $space-3;
+  padding: $space-6;
+  border: 2px dashed $border-color;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  color: $text-muted;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $accent-primary;
+    color: $accent-primary;
+    background: rgba(129, 140, 248, 0.05);
+  }
+
+  .material-icons { font-size: 28px; }
+}
+
+// Step actions
+.step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-4;
+}
+
+.btn-primary { @include button-primary; }
+.btn-secondary { @include button-secondary; }
+.btn-lg {
+  padding: $space-4 $space-8;
+  font-size: $text-base;
+}
+
+// Parsing Modal
+.parsing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  @include flex-center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.parsing-modal {
+  @include glass(0.8);
+  border-radius: $radius-xl;
+  padding: $space-12 $space-10;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+
+  h2 {
+    font-family: $font-display;
+    font-size: $text-xl;
+    margin-bottom: $space-8;
+  }
+}
+
+.parsing-spinner {
+  margin-bottom: $space-6;
+}
+
+.spinner-ring {
+  width: 60px; height: 60px;
+  border: 3px solid rgba(129, 140, 248, 0.2);
+  border-top-color: $accent-primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+.parsing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-bottom: $space-8;
+  text-align: left;
+}
+
+.parsing-step {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  color: $text-muted;
+  font-size: $text-sm;
+  transition: all $transition-base;
+
+  &.active {
+    color: $text-primary;
+  }
+
+  &.done {
+    color: $success;
+  }
+}
+
+.step-indicator {
+  width: 24px; height: 24px;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.step-spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(129, 140, 248, 0.3);
+  border-top-color: $accent-primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.step-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: $text-muted;
+}
+
+.check {
+  color: $success;
+  font-size: 22px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: $bg-tertiary;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: $accent-gradient;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.parsing-done {
+  .done-icon {
+    font-size: 64px;
+    color: $success;
+    margin-bottom: $space-4;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: $text-sm;
+  }
+}
