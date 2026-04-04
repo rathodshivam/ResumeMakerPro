@@ -5,34 +5,52 @@
   display: flex;
   height: 100%;
   flex: 1;
+  min-width: 0; // CRITICALLY REQUIRED TO STOP FLEX CONTAINERS FROM BLOWING OFFSCREEN!
 }
 
 // Preview Panel
 .preview-panel {
   flex: 1;
+  min-width: 0;
   overflow: auto;
   @include scrollbar;
-  background: #2a2a3a;
-  @include flex-center;
+  background: $bg-tertiary;
   padding: $space-8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; // NEVER use center here, it traps horizontal bounds!
+  
+  @media (max-width: 1400px) {
+    // Dynamic clearance paddings to ensure scrollability beneath overlapping absolute layers
+    &.floating-sidebar-open {
+      padding-left: calc(320px + #{$space-8});
+    }
+    &.floating-forms-open {
+      padding-right: calc(380px + #{$space-8});
+    }
+  }
 }
 
 .preview-container {
-  transform-origin: top center;
-  transition: transform $transition-base;
-  margin-top: auto;
+  margin: 0 auto; // Naturally centers without clipping bounds
+  transition: all $transition-base;
 }
 
 // Resume Paper
 .resume-paper {
   width: 210mm;
   min-height: 297mm;
-  background: white;
+  box-sizing: border-box;
+  background: #ffffff;
   color: #1a1a2e;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: $shadow-xl;
   font-size: var(--body-size, 12px);
   line-height: var(--line-height, 1.5);
   position: relative;
+
+  ::ng-deep * {
+    color: #1a1a2e;
+  }
 }
 
 .resume-section {

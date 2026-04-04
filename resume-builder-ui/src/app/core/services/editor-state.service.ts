@@ -47,13 +47,23 @@ export class EditorStateService {
   readonly canUndo = computed(() => this.historyIndex() > 0);
   readonly canRedo = computed(() => this.historyIndex() < this.history().length - 1);
 
-  private scheduleHistoryPush() {
-    clearTimeout(this.debounceTimer);
-    
-    // Mark as unsaved immediately upon edit
+  private backendSaveTimer: any = null;
+
+  private scheduleBackendSave() {
+    clearTimeout(this.backendSaveTimer);
     if (this.saveStatus() !== 'saving') {
       this.saveStatus.set('unsaved');
     }
+    this.backendSaveTimer = setTimeout(() => {
+      this.saveResume();
+    }, 2000);
+  }
+
+  private scheduleHistoryPush() {
+    clearTimeout(this.debounceTimer);
+    
+    // Mark as unsaved immediately and schedule DB push decouple from history stack
+    this.scheduleBackendSave();
 
     this.debounceTimer = setTimeout(() => {
       const current = this.resume();
@@ -68,9 +78,6 @@ export class EditorStateService {
       
       this.history.set(newHistory);
       this.historyIndex.set(newHistory.length - 1);
-
-      // Trigger automatic save to Backend
-      this.saveResume();
     }, 2000); // 2000ms debounce
   }
 
@@ -97,6 +104,7 @@ export class EditorStateService {
       const newIndex = this.historyIndex() - 1;
       this.historyIndex.set(newIndex);
       this.resume.set(JSON.parse(JSON.stringify(this.history()[newIndex])));
+      this.scheduleBackendSave();
     }
   }
 
@@ -105,6 +113,7 @@ export class EditorStateService {
       const newIndex = this.historyIndex() + 1;
       this.historyIndex.set(newIndex);
       this.resume.set(JSON.parse(JSON.stringify(this.history()[newIndex])));
+      this.scheduleBackendSave();
     }
   }
 

@@ -1,9 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 
 export interface ContextMenuItem {
-  label: string;
-  icon: string;
-  action: () => void;
+  label?: string;
+  icon?: string;
+  action?: () => void;
   disabled?: boolean;
   divider?: boolean;
   danger?: boolean;

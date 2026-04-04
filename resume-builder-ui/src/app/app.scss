@@ -1,0 +1,79 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.mobile-warning-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: $bg-primary;
+  padding: $space-6;
+}
+
+@media (max-width: 1100px) {
+  .app-container {
+    display: none !important;
+  }
+  
+  .mobile-warning-overlay {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  body {
+    overflow: hidden !important; 
+    background: $bg-primary !important;
+  }
+}
+
+.warning-card {
+  @include glass(0.9);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  padding: $space-10 $space-8;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-xl, $shadow-glow;
+  animation: bounceIn 0.8s ease-out both;
+  
+  .warning-icon-wrapper {
+    @include flex-center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto $space-6;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.1));
+    border-radius: 50%;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+  }
+
+  .warning-icon {
+    font-size: 36px;
+    color: $accent-primary;
+  }
+
+  h2 {
+    font-size: $text-2xl;
+    font-family: $font-display;
+    font-weight: $font-bold;
+    margin-bottom: $space-4;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    line-height: $leading-relaxed;
+    font-size: $text-base;
+
+    &.secondary-text {
+      margin-top: $space-4;
+      font-size: $text-sm;
+      color: $text-muted;
+    }
+  }
+}

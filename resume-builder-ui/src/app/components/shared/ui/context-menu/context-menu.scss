@@ -1,0 +1,79 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.context-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal + 100;
+  background: transparent;
+}
+
+.context-menu {
+  position: fixed;
+  min-width: 200px;
+  background: $bg-card;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-md;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  padding: $space-1 0;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  animation: contextMenuFade 0.15s ease-out;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-2 $space-4;
+  background: transparent;
+  border: none;
+  color: $text-secondary;
+  cursor: pointer;
+  font-size: $text-sm;
+  transition: all $transition-fast;
+  text-align: left;
+
+  &:hover:not([disabled]) {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+    
+    .menu-icon {
+      color: $accent-primary;
+    }
+  }
+
+  &[disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &.danger {
+    &:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      
+      .menu-icon {
+        color: #ef4444;
+      }
+    }
+  }
+}
+
+.menu-icon {
+  font-size: 18px;
+  color: $text-muted;
+  transition: color $transition-fast;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: $space-1 0;
+}
+
+@keyframes contextMenuFade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

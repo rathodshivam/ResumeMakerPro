@@ -21,6 +21,14 @@
     width: 0;
     border-right: none;
   }
+
+  @media (max-width: 1400px) {
+    position: absolute;
+    right: 0;
+    height: 100%;
+    z-index: 50;
+    box-shadow: -10px 0 50px rgba(0, 0, 0, 0.4);
+  }
 }
 
 .close-btn {

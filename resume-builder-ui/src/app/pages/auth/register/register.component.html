@@ -1,4 +1,7 @@
 <div class="auth-page">
+  <button class="btn-ghost theme-toggle-fixed" (click)="themeService.toggleTheme()" aria-label="Toggle Theme" style="position: absolute; top: 20px; right: 20px; z-index: 100;">
+    <span class="material-icons">{{ (themeService.isDarkMode$ | async) ? 'light_mode' : 'dark_mode' }}</span>
+  </button>
   <div class="auth-bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>

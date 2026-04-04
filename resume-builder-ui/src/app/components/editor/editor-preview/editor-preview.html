@@ -1,5 +1,5 @@
-<div class="preview-panel">
-  <div class="preview-container" [style.transform]="'scale(' + (editor.zoomLevel() / 100) + ')'">
+<div class="preview-panel" [class.floating-sidebar-open]="!editor.sidebarCollapsed()" [class.floating-forms-open]="!editor.formsPanelCollapsed()">
+  <div class="preview-container" [style.zoom]="editor.zoomLevel() / 100">
 
     <ng-template #sectionTemplate let-section="section">
       <!-- Personal Info -->
@@ -114,7 +114,7 @@
       [style.padding-bottom]="editor.design().margins.bottom + 'px'"
       [style.padding-left]="editor.design().margins.left + 'px'">
       @for (section of editor.visibleSections(); track section.id) {
-      <div class="resume-section">
+      <div class="resume-section" (contextmenu)="onContextMenu($event, section)">
         <ng-container *ngTemplateOutlet="sectionTemplate; context: { section: section }"></ng-container>
       </div>
       }
@@ -137,17 +137,20 @@
 
         @if (config.config().features.customWatermark) {
         <div
-          style="position: absolute; bottom: 8px; right: 16px; font-size: 10px; color: #cbd5e1; pointer-events: none;">
+          style="position: absolute; bottom: 8px; right: 16px; font-size: 10px; color: #cbd5e1; pointer-events: none; z-index: 10;">
           Created with Resume Builder Pro
         </div>
         }
 
-        @for (section of page; track section.id) {
-        <div class="resume-section" [class.active-section]="editor.selectedSection() === section.id"
-          (click)="selectSection(section)">
-          <ng-container *ngTemplateOutlet="sectionTemplate; context: { section: section }"></ng-container>
+        <!-- Strict vertical margin protection container -->
+        <div style="height: 100%; width: 100%; overflow: hidden; position: relative; z-index: 5;">
+          @for (section of page; track section.id) {
+          <div class="resume-section" [class.active-section]="editor.selectedSection() === section.id"
+            (click)="selectSection(section)" (contextmenu)="onContextMenu($event, section)">
+            <ng-container *ngTemplateOutlet="sectionTemplate; context: { section: section }"></ng-container>
+          </div>
+          }
         </div>
-        }
       </div>
       }
     </div>

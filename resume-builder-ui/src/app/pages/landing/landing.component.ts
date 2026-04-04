@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, CommonModule],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.scss'
 })
@@ -19,7 +21,11 @@ export class LandingComponent {
     { icon: 'folder_copy', title: 'Multi-Document', desc: 'Create and manage multiple resumes for different roles' }
   ];
 
-  constructor(public auth: AuthService, private router: Router) {}
+  constructor(
+    public auth: AuthService, 
+    public themeService: ThemeService, // injected theme service
+    private router: Router
+  ) {}
 
   getStarted(): void {
     if (this.auth.isAuthenticated()) {

@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { EditorStateService } from '../../../core/services/editor-state.service';
 import { ResumeService } from '../../../core/services/resume.service';
 import { ConfigService } from '../../../core/services/config.service';
+import { ThemeService } from '../../../core/services/theme.service';
 
 @Component({
   selector: 'app-editor-toolbar',
@@ -20,6 +21,7 @@ export class EditorToolbar {
     public editor: EditorStateService,
     private resumeService: ResumeService,
     private configService: ConfigService,
+    public themeService: ThemeService,
     private router: Router
   ) {}
 
@@ -59,21 +61,50 @@ export class EditorToolbar {
       alert('PDF Export is a premium feature.');
       return;
     }
-    const previewEl = document.getElementById('resume-preview-content');
-    if (!previewEl) return;
+
+    // target all dynamically generated independent A4 page nodes
+    const pages = Array.from(document.querySelectorAll('.resume-paper[id^="resume-preview-content-"]')) as HTMLElement[];
+    if (!pages.length) return;
+
+    // Temporarily strip CSS zoom! HTML2Canvas has critical matrix engine bugs that cause text-overlap if zoom != 1
+    const previewContainer = document.querySelector('.preview-container') as HTMLElement;
+    const originalZoom = previewContainer ? previewContainer.style.zoom : '1';
+    if (previewContainer) {
+      previewContainer.style.zoom = '1';
+    }
 
     import('html2canvas').then(({ default: html2canvas }) => {
-      import('jspdf').then(({ jsPDF }) => {
-        html2canvas(previewEl, { scale: 2, useCORS: true }).then(canvas => {
-          const imgData = canvas.toDataURL('image/png');
-          const pdf = new jsPDF('p', 'mm', 'a4');
-          const pdfWidth = pdf.internal.pageSize.getWidth();
-          const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      import('jspdf').then(async ({ jsPDF }) => {
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+
+        for (let i = 0; i < pages.length; i++) {
+          const pageEl = pages[i];
+          const canvas = await html2canvas(pageEl, { scale: 2, useCORS: true, logging: false });
+          const imgData = canvas.toDataURL('image/png', 1.0);
+          
+          if (i > 0) {
+            pdf.addPage();
+          }
+          
           pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-          const name = this.editor.currentResume()?.name || 'resume';
-          pdf.save(`${name}.pdf`);
-        });
+        }
+
+        // Restore user's UI layout zoom instantly
+        if (previewContainer) {
+          previewContainer.style.zoom = originalZoom;
+        }
+        
+        const name = this.editor.currentResume()?.name || 'resume';
+        pdf.save(`${name}.pdf`);
+      }).catch(err => {
+        console.error('Failed to load jsPDF', err);
+        if (previewContainer) previewContainer.style.zoom = originalZoom;
       });
+    }).catch(err => {
+      console.error('Failed to load HTML2Canvas', err);
+      if (previewContainer) previewContainer.style.zoom = originalZoom;
     });
   }
 }

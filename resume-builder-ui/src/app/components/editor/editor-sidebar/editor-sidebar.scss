@@ -78,6 +78,13 @@
     padding: 0;
     overflow: hidden;
   }
+
+  @media (max-width: 1400px) {
+    position: absolute;
+    height: 100%;
+    z-index: 50;
+    box-shadow: $shadow-xl;
+  }
 }
 
 .tab-panel {
@@ -254,6 +261,17 @@
   &:hover {
     border-color: $border-accent;
     background: rgba(129, 140, 248, 0.03);
+  }
+
+  &.disabled-item {
+    opacity: 0.4;
+    cursor: default;
+    filter: grayscale(100%);
+    
+    &:hover {
+      border-color: $border-color;
+      background: none;
+    }
   }
 }
 

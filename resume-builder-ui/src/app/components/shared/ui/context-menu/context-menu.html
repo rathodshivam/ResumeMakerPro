@@ -1,0 +1,22 @@
+@if (contextMenu.isOpen()) {
+  <div class="context-menu-overlay" (click)="contextMenu.close()" (contextmenu)="$event.preventDefault(); contextMenu.close()">
+    <div class="context-menu" 
+         [style.left.px]="contextMenu.position().x" 
+         [style.top.px]="contextMenu.position().y"
+         (click)="$event.stopPropagation()">
+      @for (item of contextMenu.items(); track $index) {
+        @if (item.divider) {
+          <div class="divider"></div>
+        } @else {
+          <button class="menu-item" 
+                  [class.danger]="item.danger" 
+                  [disabled]="item.disabled" 
+                  (click)="item.action && item.action(); contextMenu.close()">
+            <span class="material-icons menu-icon">{{ item.icon }}</span>
+            <span class="menu-label">{{ item.label }}</span>
+          </button>
+        }
+      }
+    </div>
+  </div>
+}
