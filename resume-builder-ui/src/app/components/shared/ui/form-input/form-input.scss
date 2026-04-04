@@ -1,0 +1,18 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  label {
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    color: $text-secondary;
+  }
+
+  input {
+    @include input-field;
+  }
+}

@@ -8,8 +8,10 @@
   flex-direction: column;
   gap: $space-4;
   color: $text-secondary;
+
   .spinner-ring {
-    width: 48px; height: 48px;
+    width: 48px;
+    height: 48px;
     border: 3px solid rgba(129, 140, 248, 0.2);
     border-top-color: $accent-primary;
     border-radius: 50%;
@@ -36,7 +38,8 @@
   z-index: $z-sticky;
 }
 
-.toolbar-left, .toolbar-right {
+.toolbar-left,
+.toolbar-right {
   display: flex;
   align-items: center;
   gap: $space-3;
@@ -44,11 +47,16 @@
 
 .logo-mini {
   @include flex-center;
-  width: 36px; height: 36px;
+  width: 36px;
+  height: 36px;
   background: $accent-gradient;
   border-radius: $radius-sm;
   text-decoration: none;
-  .material-icons { color: white; font-size: 20px; }
+
+  .material-icons {
+    color: white;
+    font-size: 20px;
+  }
 }
 
 .resume-name-input {
@@ -75,22 +83,39 @@
   gap: $space-1;
   font-size: $text-xs;
   color: $text-muted;
-  .material-icons { font-size: 14px; }
-  .spin-icon { animation: spin 1s linear infinite; }
+
+  .material-icons {
+    font-size: 14px;
+  }
+
+  .spin-icon {
+    animation: spin 1s linear infinite;
+  }
 }
 
 .tool-btn {
   @include button-ghost;
   padding: $space-2;
   border-radius: $radius-sm;
-  .material-icons { font-size: 20px; }
+
+  &.disabled, &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .material-icons {
+    font-size: 20px;
+  }
 
   &.primary {
     background: $accent-gradient;
     color: white;
     padding: $space-2 $space-4;
     border-radius: $radius-md;
-    &:hover { box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); }
+
+    &:hover {
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
   }
 }
 
@@ -122,7 +147,6 @@
 
 // Sidebar
 .sidebar {
-  width: 280px;
   display: flex;
   flex-shrink: 0;
   border-right: 1px solid $border-color;
@@ -131,6 +155,7 @@
 
 .sidebar-tabs {
   width: 64px;
+  min-width: 64px;
   display: flex;
   flex-direction: column;
   border-right: 1px solid $border-color;
@@ -150,8 +175,14 @@
   transition: all $transition-fast;
   position: relative;
 
-  .material-icons { font-size: 22px; }
-  .tab-label { font-size: 9px; font-weight: $font-medium; }
+  .material-icons {
+    font-size: 22px;
+  }
+
+  .tab-label {
+    font-size: 9px;
+    font-weight: $font-medium;
+  }
 
   &:hover {
     color: $text-secondary;
@@ -160,6 +191,7 @@
 
   &.active {
     color: $accent-primary;
+
     &::before {
       content: '';
       position: absolute;
@@ -174,9 +206,16 @@
 }
 
 .sidebar-content {
-  flex: 1;
+  width: 216px; // 280-64
+  flex-shrink: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   @include scrollbar;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.collapsed {
+    width: 0;
+  }
 }
 
 .tab-panel {
@@ -223,9 +262,16 @@
     flex-shrink: 0;
   }
 
-  .check { color: $accent-primary; font-size: 18px; margin-left: auto; }
+  .check {
+    color: $accent-primary;
+    font-size: 18px;
+    margin-left: auto;
+  }
 
-  &:hover { background: $bg-tertiary; }
+  &:hover {
+    background: $bg-tertiary;
+  }
+
   &.active {
     border-color: $accent-primary;
     background: rgba(129, 140, 248, 0.05);
@@ -248,12 +294,18 @@
   cursor: pointer;
   transition: all $transition-fast;
 
-  &:hover { background: $bg-tertiary; }
+  &:hover {
+    background: $bg-tertiary;
+  }
+
   &.active {
     background: rgba(129, 140, 248, 0.08);
     border-left: 3px solid $accent-primary;
   }
-  &.hidden-section { opacity: 0.5; }
+
+  &.hidden-section {
+    opacity: 0.5;
+  }
 }
 
 .section-name {
@@ -269,15 +321,26 @@
 
 .icon-btn {
   @include flex-center;
-  width: 28px; height: 28px;
+  width: 28px;
+  height: 28px;
   border: none;
   background: none;
   color: $text-muted;
   cursor: pointer;
   border-radius: $radius-sm;
-  .material-icons { font-size: 18px; }
-  &:hover { background: rgba(255,255,255,0.05); color: $text-primary; }
-  &.danger:hover { color: $error; }
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+  }
+
+  &.danger:hover {
+    color: $error;
+  }
 }
 
 // Add section
@@ -300,12 +363,26 @@
   text-align: left;
   transition: all $transition-fast;
 
-  .material-icons { font-size: 20px; color: $accent-primary; }
+  .material-icons {
+    font-size: 20px;
+    color: $accent-primary;
+  }
 
-  strong { font-size: $text-sm; display: block; }
-  small { font-size: $text-xs; color: $text-muted; }
+  strong {
+    font-size: $text-sm;
+    display: block;
+  }
 
-  .add-icon { margin-left: auto; color: $text-muted; font-size: 18px; }
+  small {
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .add-icon {
+    margin-left: auto;
+    color: $text-muted;
+    font-size: 18px;
+  }
 
   &:hover {
     border-color: $border-accent;
@@ -317,12 +394,14 @@
   display: flex;
   gap: $space-2;
   margin-top: $space-2;
+
   .custom-input {
     @include input-field;
     flex: 1;
     padding: $space-2 $space-3;
     font-size: $text-sm;
   }
+
   .add-btn {
     @include flex-center;
     width: 40px;
@@ -331,7 +410,11 @@
     border-radius: $radius-md;
     color: white;
     cursor: pointer;
-    &:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
   }
 }
 
@@ -354,9 +437,15 @@
   font-size: $text-sm;
   transition: box-shadow $transition-fast;
 
-  .drag-handle { color: $text-muted; font-size: 18px; cursor: grab; }
+  .drag-handle {
+    color: $text-muted;
+    font-size: 18px;
+    cursor: grab;
+  }
 
-  &:active { box-shadow: $shadow-md; }
+  &:active {
+    box-shadow: $shadow-md;
+  }
 }
 
 .cdk-drag-preview {
@@ -399,7 +488,8 @@
 
 .color-preset {
   @include flex-center;
-  width: 32px; height: 32px;
+  width: 32px;
+  height: 32px;
   border: 2px solid transparent;
   border-radius: 50%;
   cursor: pointer;
@@ -408,11 +498,14 @@
   transition: all $transition-fast;
 
   .color-dot {
-    width: 24px; height: 24px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
   }
 
-  &:hover { border-color: rgba(255, 255, 255, 0.2); }
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
 }
 
 .color-input-row {
@@ -421,7 +514,8 @@
   align-items: center;
 
   input[type="color"] {
-    width: 40px; height: 36px;
+    width: 40px;
+    height: 36px;
     border: 1px solid $border-color;
     border-radius: $radius-sm;
     cursor: pointer;
@@ -450,8 +544,15 @@
   flex-shrink: 0;
   border-right: 1px solid $border-color;
   overflow-y: auto;
+  overflow-x: hidden;
   @include scrollbar;
   background: $bg-secondary;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.collapsed {
+    width: 0;
+    border-right: none;
+  }
 }
 
 .form-container {
@@ -474,7 +575,9 @@
   outline: none;
   transition: border-color $transition-fast;
 
-  &:focus { border-bottom-color: $accent-primary; }
+  &:focus {
+    border-bottom-color: $accent-primary;
+  }
 }
 
 .form-fields {
@@ -494,7 +597,9 @@
     color: $text-secondary;
   }
 
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     @include input-field;
   }
 
@@ -506,8 +611,33 @@
 
 .field-row {
   display: flex;
+  flex-wrap: wrap;
   gap: $space-3;
-  .field { flex: 1; }
+
+  .field {
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+.date-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    cursor: pointer;
+    padding-right: 36px;
+  }
+
+  .date-icon {
+    position: absolute;
+    right: $space-3;
+    color: $text-secondary;
+    font-size: 18px;
+    pointer-events: none;
+  }
 }
 
 .checkbox-field {
@@ -549,7 +679,8 @@
 
 .entry-number {
   @include flex-center;
-  width: 24px; height: 24px;
+  width: 24px;
+  height: 24px;
   background: $accent-gradient;
   color: white;
   border-radius: 50%;
@@ -590,9 +721,19 @@
   padding: $space-8;
   text-align: center;
 
-  .material-icons { font-size: 48px; opacity: 0.3; }
-  h3 { font-size: $text-base; font-weight: $font-medium; }
-  p { font-size: $text-sm; }
+  .material-icons {
+    font-size: 48px;
+    opacity: 0.3;
+  }
+
+  h3 {
+    font-size: $text-base;
+    font-weight: $font-medium;
+  }
+
+  p {
+    font-size: $text-sm;
+  }
 }
 
 // Preview Panel
@@ -608,6 +749,7 @@
 .preview-container {
   transform-origin: top center;
   transition: transform $transition-base;
+  margin-top: auto;
 }
 
 // Resume Paper
@@ -630,107 +772,12 @@
   cursor: pointer;
   transition: border-color 0.2s;
 
-  &:hover { border-color: rgba(99, 102, 241, 0.2); }
-  &.active-section { border-color: rgba(99, 102, 241, 0.5); background: rgba(99, 102, 241, 0.03); }
-}
+  &:hover {
+    border-color: rgba(99, 102, 241, 0.2);
+  }
 
-// Resume styles
-.r-personal-info {
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.r-name {
-  font-size: calc(var(--heading-size, 18px) * 1.6);
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.r-job-title {
-  font-size: calc(var(--heading-size, 18px) * 0.85);
-  color: #555;
-  margin-bottom: 8px;
-}
-
-.r-contact, .r-links {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  font-size: calc(var(--body-size, 12px) * 0.9);
-  color: #666;
-  flex-wrap: wrap;
-}
-
-.r-links {
-  margin-top: 4px;
-}
-
-.r-section {
-  margin-bottom: 4px;
-}
-
-.r-section-title {
-  font-size: var(--heading-size, 18px);
-  font-weight: 600;
-  border-bottom: 2px solid;
-  padding-bottom: 4px;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.r-entry {
-  margin-bottom: 10px;
-  &:last-child { margin-bottom: 0; }
-}
-
-.r-entry-header {
-  @include flex-between;
-  margin-bottom: 2px;
-}
-
-.r-entry-title {
-  font-weight: 600;
-  font-size: calc(var(--body-size, 12px) * 1.05);
-}
-
-.r-entry-company {
-  color: #555;
-}
-
-.r-entry-date {
-  font-size: calc(var(--body-size, 12px) * 0.9);
-  color: #777;
-  white-space: nowrap;
-}
-
-.r-entry-location {
-  font-size: calc(var(--body-size, 12px) * 0.9);
-  color: #777;
-  margin-bottom: 4px;
-}
-
-.r-entry-desc {
-  font-size: var(--body-size, 12px);
-  color: #333;
-  white-space: pre-line;
-}
-
-.r-text {
-  font-size: var(--body-size, 12px);
-  color: #333;
-}
-
-.r-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.r-skill-tag {
-  padding: 3px 10px;
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: calc(var(--body-size, 12px) * 0.9);
-  font-weight: 500;
+  &.active-section {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(99, 102, 241, 0.03);
+  }
 }

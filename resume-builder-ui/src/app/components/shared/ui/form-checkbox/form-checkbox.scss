@@ -1,0 +1,17 @@
+@use '../../../../../styles/variables' as *;
+
+.checkbox-field {
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-sm;
+    color: $text-secondary;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: $accent-primary;
+    }
+  }
+}

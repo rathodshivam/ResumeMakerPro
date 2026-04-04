@@ -29,6 +29,7 @@ export interface DesignSettings {
   sectionSpacing: number;
   lineHeight: number;
   margins: Margins;
+  pageSize?: string;
 }
 
 export interface Margins {
@@ -59,7 +60,8 @@ export const DEFAULT_DESIGN: DesignSettings = {
   bodySize: 12,
   sectionSpacing: 16,
   lineHeight: 1.5,
-  margins: { top: 40, right: 40, bottom: 40, left: 40 }
+  margins: { top: 40, right: 40, bottom: 40, left: 40 },
+  pageSize: 'a4'
 };
 
 export type SectionType =

@@ -1,0 +1,47 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  label {
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    color: $text-secondary;
+  }
+}
+
+.date-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    cursor: pointer;
+    padding-right: 36px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+  }
+
+  .date-icon {
+    position: absolute;
+    right: 12px;
+    color: var(--text-secondary);
+    font-size: 18px;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,63 @@
+@use '../../../../../../styles/variables' as *;
+@use '../../../../../../styles/mixins' as *;
+
+.entries-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.entry-card {
+  background: $bg-tertiary;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.entry-header {
+  @include flex-between;
+}
+
+.entry-number {
+  @include flex-center;
+  width: 24px;
+  height: 24px;
+  background: $accent-gradient;
+  color: white;
+  border-radius: 50%;
+  font-size: $text-xs;
+  font-weight: $font-bold;
+}
+
+.add-entry-btn {
+  @include button-secondary;
+  width: 100%;
+  justify-content: center;
+}
+
+.icon-btn {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: $text-muted;
+  cursor: pointer;
+  border-radius: $radius-sm;
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+  }
+
+  &.danger:hover {
+    color: $error;
+  }
+}

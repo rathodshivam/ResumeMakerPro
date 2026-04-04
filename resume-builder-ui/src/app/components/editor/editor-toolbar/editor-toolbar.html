@@ -1,0 +1,59 @@
+<header class="toolbar">
+  <div class="toolbar-left">
+    <a class="logo-mini" routerLink="/documents">
+      <span class="material-icons text-primary">description</span>
+    </a>
+    <div class="document-info">
+      <input class="document-name" [ngModel]="editor.currentResume()?.name"
+        (ngModelChange)="onNameChange($event)" placeholder="Untitled Resume" />
+      <span class="save-status">
+        @if (editor.saveStatus() === 'saving') {
+        <span class="material-icons spin-icon">sync</span> Saving...
+        } @else if (editor.saveStatus() === 'unsaved') {
+        <span class="material-icons" style="color: #f59e0b;">error_outline</span> Unsaved
+        } @else if (editor.saveStatus() === 'error') {
+        <span class="material-icons" style="color: #ef4444;">cloud_off</span> Error
+        } @else {
+        <span class="material-icons">cloud_done</span> Saved
+        }
+      </span>
+    </div>
+  </div>
+
+  <div class="toolbar-center">
+    <button class="tool-btn" title="Save Now" (click)="forceSave()" [disabled]="editor.saveStatus() === 'saving' || editor.saveStatus() === 'saved'">
+      <span class="material-icons">save</span>
+    </button>
+
+    <div class="tool-divider"></div>
+
+    <button class="tool-btn" title="Undo" [class.disabled]="editor.historyIndex() <= 0" (click)="editor.undo()">
+      <span class="material-icons">undo</span>
+    </button>
+    <button class="tool-btn" title="Redo" [class.disabled]="editor.historyIndex() >= editor.history().length - 1"
+      (click)="editor.redo()">
+      <span class="material-icons">redo</span>
+    </button>
+
+    <div class="tool-divider"></div>
+
+    <button class="tool-btn" title="Zoom Out" (click)="zoomOut()" [disabled]="editor.zoomLevel() <= 50">
+      <span class="material-icons">remove</span>
+    </button>
+    <span class="zoom-label">{{ editor.zoomLevel() }}%</span>
+    <button class="tool-btn" title="Zoom In" (click)="zoomIn()" [disabled]="editor.zoomLevel() >= 150">
+      <span class="material-icons">add</span>
+    </button>
+  </div>
+
+  <div class="toolbar-right">
+    <button class="tool-btn" title="Duplicate Document" (click)="duplicateResume()">
+      <span class="material-icons">content_copy</span>
+    </button>
+    <div class="tool-divider"></div>
+    <button class="tool-btn primary" title="Download PDF" (click)="downloadPdf()">
+      <span class="material-icons">download</span>
+      <span class="btn-label">Download</span>
+    </button>
+  </div>
+</header>

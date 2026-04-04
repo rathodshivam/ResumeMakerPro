@@ -1,0 +1,155 @@
+<div class="preview-panel">
+  <div class="preview-container" [style.transform]="'scale(' + (editor.zoomLevel() / 100) + ')'">
+
+    <ng-template #sectionTemplate let-section="section">
+      <!-- Personal Info -->
+      @if (section.type === 'personal-info') {
+      <div class="r-personal-info">
+        <h1 class="r-name" [style.color]="editor.design().primaryColor">{{ section.data['fullName'] || 'Your Name'
+          }}</h1>
+        <p class="r-job-title">{{ section.data['jobTitle'] || 'Job Title' }}</p>
+        <div class="r-contact">
+          @if (section.data['email']) { <span>{{ section.data['email'] }}</span> }
+          @if (section.data['phone']) { <span>•</span><span>{{ section.data['phone'] }}</span> }
+          @if (section.data['location']) { <span>•</span><span>{{ section.data['location'] }}</span> }
+        </div>
+        <div class="r-links">
+          @if (section.data['linkedin']) { <span>{{ section.data['linkedin'] }}</span> }
+          @if (section.data['website']) { <span>•</span><span>{{ section.data['website'] }}</span> }
+        </div>
+      </div>
+      }
+
+      <!-- Summary -->
+      @if (section.type === 'summary') {
+      <div class="r-section">
+        <h2 class="r-section-title" [style.color]="editor.design().primaryColor"
+          [style.border-bottom-color]="editor.design().primaryColor">{{ section.title }}</h2>
+        <div class="r-text" [innerHTML]="section.data['text']"></div>
+      </div>
+      }
+
+      <!-- Experience -->
+      @if (section.type === 'experience') {
+      <div class="r-section">
+        <h2 class="r-section-title" [style.color]="editor.design().primaryColor"
+          [style.border-bottom-color]="editor.design().primaryColor">{{ section.title }}</h2>
+        @for (entry of section.data['entries'] || []; track entry.id) {
+        <div class="r-entry">
+          <div class="r-entry-header">
+            <div>
+              <strong class="r-entry-title">{{ entry.jobTitle }}</strong>
+              <span class="r-entry-company"> — {{ entry.company }}</span>
+            </div>
+            <span class="r-entry-date">{{ entry.startDate }} {{(entry.startDate && (entry.endDate ||
+              entry.current))?'-':''}} {{ entry.current ? 'Present' :
+              entry.endDate }}</span>
+          </div>
+          @if (entry.location) { <div class="r-entry-location">{{ entry.location }}</div> }
+          <div class="r-entry-desc" [innerHTML]="entry.description"></div>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Education -->
+      @if (section.type === 'education') {
+      <div class="r-section">
+        <h2 class="r-section-title" [style.color]="editor.design().primaryColor"
+          [style.border-bottom-color]="editor.design().primaryColor">{{ section.title }}</h2>
+        @for (entry of section.data['entries'] || []; track entry.id) {
+        <div class="r-entry">
+          <div class="r-entry-header">
+            <div>
+              <strong class="r-entry-title">{{ entry.degree }}</strong>
+              <span class="r-entry-company"> — {{ entry.institution }}</span>
+            </div>
+            <span class="r-entry-date">{{ entry.startDate }} – {{ entry.endDate }}</span>
+          </div>
+          @if (entry.gpa) { <div class="r-entry-location">GPA: {{ entry.gpa }}</div> }
+          @if (entry.description) { <div class="r-entry-desc" [innerHTML]="entry.description"></div> }
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Skills -->
+      @if (section.type === 'skills') {
+      <div class="r-section">
+        <h2 class="r-section-title" [style.color]="editor.design().primaryColor"
+          [style.border-bottom-color]="editor.design().primaryColor">{{ section.title }}</h2>
+        <div class="r-skills">
+          @for (skill of section.data['entries'] || []; track $index) {
+          <span class="r-skill-tag" [style.border-color]="editor.design().primaryColor + '40'"
+            [style.color]="editor.design().primaryColor">{{ skill.name }}</span>
+          }
+        </div>
+      </div>
+      }
+
+      <!-- Generic sections -->
+      @if (!['personal-info','summary','experience','education','skills'].includes(section.type)) {
+      <div class="r-section">
+        <h2 class="r-section-title" [style.color]="editor.design().primaryColor"
+          [style.border-bottom-color]="editor.design().primaryColor">{{ section.title }}</h2>
+        @for (entry of section.data['entries'] || []; track $index) {
+        <div class="r-entry">
+          @if (entry.name) { <strong class="r-entry-title">{{ entry.name }}</strong> }
+          @if (entry.description) { <div class="r-entry-desc" [innerHTML]="entry.description"></div> }
+        </div>
+        }
+      </div>
+      }
+    </ng-template>
+
+    <!-- Hidden measuring container -->
+    <div id="measure-container" class="resume-paper"
+      style="position: absolute; visibility: hidden; pointer-events: none; z-index: -100; left: -10000px;"
+      [style.width]="getPageWidth() + 'px'" [style.font-family]="editor.design().fontFamily"
+      [style.--primary-color]="editor.design().primaryColor" [style.--secondary-color]="editor.design().secondaryColor"
+      [style.--heading-size]="editor.design().headingSize + 'px'" [style.--body-size]="editor.design().bodySize + 'px'"
+      [style.--section-spacing]="editor.design().sectionSpacing + 'px'"
+      [style.--line-height]="editor.design().lineHeight" [style.padding-top]="editor.design().margins.top + 'px'"
+      [style.padding-right]="editor.design().margins.right + 'px'"
+      [style.padding-bottom]="editor.design().margins.bottom + 'px'"
+      [style.padding-left]="editor.design().margins.left + 'px'">
+      @for (section of editor.visibleSections(); track section.id) {
+      <div class="resume-section">
+        <ng-container *ngTemplateOutlet="sectionTemplate; context: { section: section }"></ng-container>
+      </div>
+      }
+    </div>
+
+    <!-- Paged visible rendering -->
+    <div id="resume-preview-content" style="display: flex; flex-direction: column; align-items: center; gap: 24px;">
+      @for (page of pagedSections(); track $index; let pageIndex = $index) {
+      <div class="resume-paper" id="resume-preview-content-{{pageIndex}}" [style.width]="getPageWidth() + 'px'"
+        [style.height]="getPageHeight() + 'px'" [style.font-family]="editor.design().fontFamily"
+        [style.--primary-color]="editor.design().primaryColor"
+        [style.--secondary-color]="editor.design().secondaryColor"
+        [style.--heading-size]="editor.design().headingSize + 'px'"
+        [style.--body-size]="editor.design().bodySize + 'px'"
+        [style.--section-spacing]="editor.design().sectionSpacing + 'px'"
+        [style.--line-height]="editor.design().lineHeight" [style.padding-top]="editor.design().margins.top + 'px'"
+        [style.padding-right]="editor.design().margins.right + 'px'"
+        [style.padding-bottom]="editor.design().margins.bottom + 'px'"
+        [style.padding-left]="editor.design().margins.left + 'px'">
+
+        @if (config.config().features.customWatermark) {
+        <div
+          style="position: absolute; bottom: 8px; right: 16px; font-size: 10px; color: #cbd5e1; pointer-events: none;">
+          Created with Resume Builder Pro
+        </div>
+        }
+
+        @for (section of page; track section.id) {
+        <div class="resume-section" [class.active-section]="editor.selectedSection() === section.id"
+          (click)="selectSection(section)">
+          <ng-container *ngTemplateOutlet="sectionTemplate; context: { section: section }"></ng-container>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</div>

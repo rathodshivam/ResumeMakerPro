@@ -3,6 +3,8 @@ package com.resumepro.controller;
 import com.resumepro.dto.AuthResponse;
 import com.resumepro.dto.LoginRequest;
 import com.resumepro.dto.RegisterRequest;
+import com.resumepro.dto.ForgotPasswordRequest;
+import com.resumepro.dto.ResetPasswordRequest;
 import com.resumepro.model.User;
 import com.resumepro.service.AuthService;
 import jakarta.validation.Valid;
@@ -50,5 +52,17 @@ public class AuthController {
                 "fullName", user.getFullName()
         );
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Map<String, String>> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        authService.forgotPassword(request.getEmail());
+        return ResponseEntity.ok(Map.of("message", "If the email is registered, a password reset link has been generated. Check server logs for the token."));
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Map<String, String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request.getToken(), request.getNewPassword());
+        return ResponseEntity.ok(Map.of("message", "Password has been successfully reset"));
     }
 }

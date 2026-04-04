@@ -45,6 +45,9 @@
           placeholder="••••••••"
           autocomplete="current-password"
         />
+        <div class="forgot-password-wrapper" style="text-align: right; margin-top: 5px;">
+          <a routerLink="/auth/forgot-password" style="font-size: 13px; color: var(--color-primary);text-decoration: none;">Forgot password?</a>
+        </div>
       </div>
 
       <button type="submit" class="btn-primary btn-full" [disabled]="loading()" id="login-submit">

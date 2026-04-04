@@ -2,6 +2,16 @@
 @use 'styles/mixins' as *;
 @use 'styles/animations';
 
+@import '@angular/material/prebuilt-themes/pink-bluegrey.css';
+
+// Import Quill Editor Styles
+@import 'quill/dist/quill.core.css';
+@import 'quill/dist/quill.snow.css';
+// Override global material font to match app font
+.mat-mdc-menu-panel, .mat-datepicker-content, .mat-mdc-dialog-container {
+  font-family: $font-primary !important;
+}
+
 // ============================================
 // Global Reset & Base Styles
 // ============================================

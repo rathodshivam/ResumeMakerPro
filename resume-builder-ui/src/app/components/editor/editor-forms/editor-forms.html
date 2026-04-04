@@ -1,0 +1,36 @@
+<div class="forms-panel" [class.collapsed]="editor.formsPanelCollapsed() || editor.sidebarCollapsed() || editor.sidebarTab() !== 'sections'">
+  <!-- Close Form Panel Button -->
+  <button class="icon-btn close-btn" (click)="editor.formsPanelCollapsed.set(true)" title="Close">
+    <span class="material-icons">close</span>
+  </button>
+
+  @if (getSelectedSectionData(); as section) {
+  <div class="form-container animate-fade-in">
+    <div class="form-header">
+      <input class="section-title-input" [value]="section.title"
+        (input)="updateSectionTitle(section.id, $any($event.target).value)" />
+    </div>
+
+    @switch (section.type) {
+      @case ('personal-info') {
+        <app-personal-info-form [section]="section"></app-personal-info-form>
+      }
+      @case ('summary') {
+        <app-summary-form [section]="section"></app-summary-form>
+      }
+      @case ('experience') {
+        <app-experience-form [section]="section"></app-experience-form>
+      }
+      @case ('education') {
+        <app-education-form [section]="section"></app-education-form>
+      }
+      @case ('skills') {
+        <app-skills-form [section]="section"></app-skills-form>
+      }
+      @default {
+        <app-generic-form [section]="section"></app-generic-form>
+      }
+    }
+  </div>
+  }
+</div>

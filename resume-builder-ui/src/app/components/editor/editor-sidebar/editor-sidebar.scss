@@ -1,0 +1,406 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar-tabs {
+  width: 64px;
+  min-width: 64px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid $border-color;
+  background: $bg-primary;
+  padding: $space-2 0;
+}
+
+.sidebar-tab {
+  @include flex-center;
+  flex-direction: column;
+  gap: 2px;
+  padding: $space-3 $space-2;
+  color: $text-muted;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all $transition-fast;
+  position: relative;
+
+  .material-icons {
+    font-size: 22px;
+  }
+
+  .tab-label {
+    font-size: 9px;
+    font-weight: $font-medium;
+  }
+
+  &:hover {
+    color: $text-secondary;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &.active {
+    color: $accent-primary;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: $accent-primary;
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+
+.sidebar-content {
+  min-width: 216px;
+  width: fit-content;
+  max-width: 320px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  @include scrollbar;
+  transition: min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s;
+  background: $bg-secondary;
+  border-right: 1px solid $border-color;
+
+  &.collapsed {
+    min-width: 0;
+    max-width: 0;
+    width: 0;
+    border-right: none;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+.tab-panel {
+  padding: $space-5;
+}
+
+.panel-title {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  margin-bottom: $space-4;
+  color: $text-primary;
+}
+
+.panel-hint {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-bottom: $space-4;
+}
+
+// Template list
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.template-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $text-primary;
+  cursor: pointer;
+  font-size: $text-sm;
+  transition: all $transition-fast;
+
+  .tpl-color {
+    width: 6px;
+    height: 28px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .check {
+    color: $accent-primary;
+    font-size: 18px;
+    margin-left: auto;
+  }
+
+  &:hover:not(:disabled) {
+    background: $bg-tertiary;
+  }
+
+  &.active {
+    border-color: $accent-primary;
+    background: rgba(129, 140, 248, 0.05);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Section list
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.section-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $bg-tertiary;
+  }
+
+  &.active {
+    background: rgba(129, 140, 248, 0.08);
+    border-left: 3px solid $accent-primary;
+  }
+
+  &.hidden-section {
+    opacity: 0.5;
+  }
+}
+
+.section-name {
+  font-size: $text-sm;
+  @include truncate;
+  flex: 1;
+}
+
+.section-actions {
+  display: flex;
+  gap: $space-1;
+}
+
+.icon-btn {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: $text-muted;
+  cursor: pointer;
+  border-radius: $radius-sm;
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+  }
+
+  &.danger:hover {
+    color: $error;
+  }
+}
+
+// Add section
+.add-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.add-section-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $text-primary;
+  cursor: pointer;
+  text-align: left;
+  transition: all $transition-fast;
+
+  .material-icons {
+    font-size: 20px;
+    color: $accent-primary;
+  }
+
+  strong {
+    font-size: $text-sm;
+    display: block;
+  }
+
+  small {
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .add-icon {
+    margin-left: auto;
+    color: $text-muted;
+    font-size: 18px;
+  }
+
+  &:hover {
+    border-color: $border-accent;
+    background: rgba(129, 140, 248, 0.03);
+  }
+}
+
+.custom-section-add {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-2;
+
+  .custom-input {
+    @include input-field;
+    flex: 1;
+    padding: $space-2 $space-3;
+    font-size: $text-sm;
+  }
+
+  .add-btn {
+    @include flex-center;
+    width: 40px;
+    background: $accent-gradient;
+    border: none;
+    border-radius: $radius-md;
+    color: white;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Reorder
+.reorder-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.reorder-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  background: $bg-tertiary;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  cursor: move;
+  font-size: $text-sm;
+  transition: box-shadow $transition-fast;
+
+  .drag-handle {
+    color: $text-muted;
+    font-size: 18px;
+    cursor: grab;
+  }
+
+  &:active {
+    box-shadow: $shadow-md;
+  }
+}
+
+.cdk-drag-preview {
+  box-shadow: $shadow-lg;
+  border-radius: $radius-md;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+// Design tab
+.design-group {
+  margin-bottom: $space-5;
+
+  label {
+    display: block;
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    color: $text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  select {
+    @include input-field;
+    cursor: pointer;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: $accent-primary;
+  }
+}
+
+.color-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.color-preset {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  transition: all $transition-fast;
+
+  .color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.color-input-row {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+
+  input[type="color"] {
+    width: 40px;
+    height: 36px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    background: none;
+    padding: 2px;
+  }
+
+  .color-text {
+    @include input-field;
+    flex: 1;
+    font-family: $font-mono;
+    font-size: $text-sm;
+  }
+}
+
+.btn-full-width {
+  @include button-secondary;
+  width: 100%;
+  justify-content: center;
+  margin-top: $space-4;
+}

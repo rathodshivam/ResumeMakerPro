@@ -1,0 +1,48 @@
+@use '../../../../../../styles/variables' as *;
+@use '../../../../../../styles/mixins' as *;
+
+.entries-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.skill-row {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+
+  .skill-name {
+    flex: 1;
+  }
+}
+
+.add-entry-btn {
+  @include button-secondary;
+  width: 100%;
+  justify-content: center;
+}
+
+.icon-btn {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: $text-muted;
+  cursor: pointer;
+  border-radius: $radius-sm;
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+  }
+
+  &.danger:hover {
+    color: $error;
+  }
+}

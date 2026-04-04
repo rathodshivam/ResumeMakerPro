@@ -1,0 +1,161 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: flex;
+  height: 100%;
+  flex: 1;
+}
+
+// Preview Panel
+.preview-panel {
+  flex: 1;
+  overflow: auto;
+  @include scrollbar;
+  background: #2a2a3a;
+  @include flex-center;
+  padding: $space-8;
+}
+
+.preview-container {
+  transform-origin: top center;
+  transition: transform $transition-base;
+  margin-top: auto;
+}
+
+// Resume Paper
+.resume-paper {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  color: #1a1a2e;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  font-size: var(--body-size, 12px);
+  line-height: var(--line-height, 1.5);
+  position: relative;
+}
+
+.resume-section {
+  margin-bottom: var(--section-spacing, 16px);
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: rgba(99, 102, 241, 0.2);
+  }
+
+  &.active-section {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(99, 102, 241, 0.03);
+  }
+}
+
+// Resume styles
+.r-personal-info {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.r-name {
+  font-size: calc(var(--heading-size, 18px) * 1.6);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.r-job-title {
+  font-size: calc(var(--heading-size, 18px) * 0.85);
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.r-contact,
+.r-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: calc(var(--body-size, 12px) * 0.9);
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.r-section-title {
+  font-size: var(--heading-size, 18px);
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 2px solid;
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  color: var(--primary-color, #3b82f6);
+}
+
+.r-entry {
+  margin-bottom: 12px;
+}
+
+.r-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.r-entry-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.r-entry-company {
+  font-weight: 500;
+  color: #555;
+}
+
+.r-entry-date,
+.r-entry-location {
+  font-size: calc(var(--body-size, 12px) * 0.9);
+  color: #666;
+}
+
+.r-entry-location {
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.r-entry-desc, .r-text {
+  color: #444;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+
+  ::ng-deep p {
+    margin-bottom: 4px;
+    margin-top: 0;
+  }
+
+  ::ng-deep ul, ::ng-deep ol {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    padding-left: 20px;
+    margin-left: 8px;
+    
+    li {
+      margin-bottom: 2px;
+    }
+  }
+}
+
+.r-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.r-skill-tag {
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: calc(var(--body-size, 12px) * 0.9);
+}

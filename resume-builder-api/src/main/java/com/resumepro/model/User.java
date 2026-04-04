@@ -31,4 +31,8 @@ public class User {
 
     @LastModifiedDate
     private Instant updatedAt;
+
+    private String resetPasswordToken;
+
+    private Instant resetPasswordTokenExpiry;
 }

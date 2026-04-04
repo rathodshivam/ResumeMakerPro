@@ -1,12 +1,30 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
 import { Resume, Section, DesignSettings, DEFAULT_DESIGN } from '../../models/resume.model';
+import { ResumeService } from './resume.service';
+
+export type SaveStatus = 'saved' | 'saving' | 'unsaved' | 'error';
 
 @Injectable({ providedIn: 'root' })
 export class EditorStateService {
+  private resumeService = inject(ResumeService);
+
   private resume = signal<Resume | null>(null);
   private activeSidebarTab = signal<string>('sections');
   private activeSection = signal<string | null>(null);
   private zoom = signal<number>(80);
+
+  // Undo / Redo history
+  public history = signal<Resume[]>([]);
+  public historyIndex = signal<number>(-1);
+  private debounceTimer: any = null;
+
+  // UI State
+  public sidebarCollapsed = signal<boolean>(false);
+  public formsPanelCollapsed = signal<boolean>(true);
+
+  // Save State
+  public saveStatus = signal<SaveStatus>('saved');
+  public lastSavedTime = signal<Date | null>(null);
 
   readonly currentResume = computed(() => this.resume());
   readonly sidebarTab = computed(() => this.activeSidebarTab());
@@ -26,8 +44,75 @@ export class EditorStateService {
     return this.resume()?.design || DEFAULT_DESIGN;
   });
 
+  readonly canUndo = computed(() => this.historyIndex() > 0);
+  readonly canRedo = computed(() => this.historyIndex() < this.history().length - 1);
+
+  private scheduleHistoryPush() {
+    clearTimeout(this.debounceTimer);
+    
+    // Mark as unsaved immediately upon edit
+    if (this.saveStatus() !== 'saving') {
+      this.saveStatus.set('unsaved');
+    }
+
+    this.debounceTimer = setTimeout(() => {
+      const current = this.resume();
+      if (!current) return;
+      const clone = JSON.parse(JSON.stringify(current));
+      let newHistory = this.history().slice(0, this.historyIndex() + 1);
+      
+      if (newHistory.length > 0 && JSON.stringify(newHistory[newHistory.length - 1]) === JSON.stringify(clone)) return;
+      
+      newHistory.push(clone);
+      if (newHistory.length > 30) newHistory.shift();
+      
+      this.history.set(newHistory);
+      this.historyIndex.set(newHistory.length - 1);
+
+      // Trigger automatic save to Backend
+      this.saveResume();
+    }, 2000); // 2000ms debounce
+  }
+
+  saveResume(): void {
+    const r = this.resume();
+    if (!r || !r.id) return;
+    
+    this.saveStatus.set('saving');
+    
+    this.resumeService.updateResume(r.id, r).subscribe({
+      next: (savedResume) => {
+        this.saveStatus.set('saved');
+        this.lastSavedTime.set(new Date());
+      },
+      error: (err) => {
+        console.error('Failed to auto-save resume', err);
+        this.saveStatus.set('error');
+      }
+    });
+  }
+
+  undo(): void {
+    if (this.canUndo()) {
+      const newIndex = this.historyIndex() - 1;
+      this.historyIndex.set(newIndex);
+      this.resume.set(JSON.parse(JSON.stringify(this.history()[newIndex])));
+    }
+  }
+
+  redo(): void {
+    if (this.canRedo()) {
+      const newIndex = this.historyIndex() + 1;
+      this.historyIndex.set(newIndex);
+      this.resume.set(JSON.parse(JSON.stringify(this.history()[newIndex])));
+    }
+  }
+
   setResume(resume: Resume): void {
-    this.resume.set({ ...resume });
+    const clone = JSON.parse(JSON.stringify(resume));
+    this.resume.set(clone);
+    this.history.set([clone]);
+    this.historyIndex.set(0);
   }
 
   setSidebarTab(tab: string): void {
@@ -55,6 +140,7 @@ export class EditorStateService {
       )
     };
     this.resume.set(updated);
+    this.scheduleHistoryPush();
   }
 
   updateSectionTitle(sectionId: string, title: string): void {
@@ -67,6 +153,7 @@ export class EditorStateService {
       )
     };
     this.resume.set(updated);
+    this.scheduleHistoryPush();
   }
 
   toggleSectionVisibility(sectionId: string): void {
@@ -79,6 +166,7 @@ export class EditorStateService {
       )
     };
     this.resume.set(updated);
+    this.scheduleHistoryPush();
   }
 
   addSection(section: Section): void {
@@ -88,6 +176,7 @@ export class EditorStateService {
     section.order = maxOrder + 1;
     const updated = { ...r, sections: [...r.sections, section] };
     this.resume.set(updated);
+    this.scheduleHistoryPush();
   }
 
   removeSection(sectionId: string): void {
@@ -98,6 +187,7 @@ export class EditorStateService {
       sections: r.sections.filter(s => s.id !== sectionId)
     };
     this.resume.set(updated);
+    this.scheduleHistoryPush();
     if (this.activeSection() === sectionId) {
       this.activeSection.set(null);
     }
@@ -112,6 +202,7 @@ export class EditorStateService {
       return { ...s, order: index };
     });
     this.resume.set({ ...r, sections: reordered });
+    this.scheduleHistoryPush();
   }
 
   updateDesign(design: Partial<DesignSettings>): void {
@@ -121,17 +212,20 @@ export class EditorStateService {
       ...r,
       design: { ...r.design, ...design } as DesignSettings
     });
+    this.scheduleHistoryPush();
   }
 
   updateResumeName(name: string): void {
     const r = this.resume();
     if (!r) return;
     this.resume.set({ ...r, name });
+    this.scheduleHistoryPush();
   }
 
   setTemplate(templateId: string): void {
     const r = this.resume();
     if (!r) return;
     this.resume.set({ ...r, templateId });
+    this.scheduleHistoryPush();
   }
 }

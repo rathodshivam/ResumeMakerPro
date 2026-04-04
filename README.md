@@ -37,7 +37,7 @@ docker run -d --name resumepro-mongo -p 27017:27017 -v resumepro-mongo-data:/dat
 ```
 
 ### 2. Start Backend
-```bash
+```
 cd resume-builder-api
 mvn spring-boot:run
 ```

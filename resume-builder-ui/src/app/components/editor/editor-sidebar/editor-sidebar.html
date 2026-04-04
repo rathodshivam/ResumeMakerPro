@@ -1,0 +1,198 @@
+<nav class="sidebar-tabs">
+  @for (tab of
+  [{id:'templates',icon:'dashboard',label:'Templates'},{id:'sections',icon:'list_alt',label:'Sections'},{id:'add',icon:'add_circle',label:'Add'},{id:'rearrange',icon:'swap_vert',label:'Reorder'},{id:'design',icon:'palette',label:'Design'},{id:'documents',icon:'folder',label:'Docs'}];
+  track tab.id) {
+  <button class="sidebar-tab" [class.active]="editor.sidebarTab() === tab.id" (click)="setTab(tab.id)">
+    <span class="material-icons">{{ tab.icon }}</span>
+    <span class="tab-label">{{ tab.label }}</span>
+  </button>
+  }
+</nav>
+
+<div class="sidebar-content" [class.collapsed]="editor.sidebarCollapsed()" style="position: relative;">
+  <!-- Close Sidebar Button -->
+  <button class="icon-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;" (click)="editor.sidebarCollapsed.set(true)" title="Close">
+    <span class="material-icons">close</span>
+  </button>
+
+  <!-- TEMPLATES TAB -->
+  @if (editor.sidebarTab() === 'templates') {
+  <div class="tab-panel">
+    <h3 class="panel-title">Templates</h3>
+    @if (!config.config().features.premiumTemplates) {
+      <div style="font-size: 11px; background: rgba(255,215,0,0.1); color: gold; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,215,0,0.2); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+        <span class="material-icons" style="font-size:14px;">workspace_premium</span> Upgrade to unlock more templates.
+      </div>
+    }
+    <div class="template-list">
+      @for (tpl of config.config().templates; track tpl.id; let idx = $index) {
+        <button class="template-item" [class.active]="editor.currentResume()?.templateId === tpl.id"
+          [disabled]="!config.config().features.premiumTemplates && idx > 2"
+          (click)="switchTemplate(tpl.id)">
+          <div class="tpl-color" [style.background]="tpl.color"></div>
+          <span>{{ tpl.name }}</span>
+          @if (!config.config().features.premiumTemplates && idx > 2) {
+             <span class="material-icons lock" style="margin-left:auto; font-size:14px; opacity: 0.5;">lock</span>
+          } @else if (editor.currentResume()?.templateId === tpl.id) {
+             <span class="material-icons check" style="margin-left:auto;">check</span>
+          }
+        </button>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- SECTIONS TAB -->
+  @if (editor.sidebarTab() === 'sections') {
+  <div class="tab-panel">
+    <h3 class="panel-title">Sections</h3>
+    <div class="section-list">
+      @for (section of editor.sections(); track section.id) {
+      <div class="section-item" [class.active]="editor.selectedSection() === section.id"
+        [class.hidden-section]="!section.visible" (click)="selectSection(section)">
+        <span class="section-name">{{ section.title }}</span>
+        <div class="section-actions">
+          <button class="icon-btn" (click)="toggleVisibility(section); $event.stopPropagation()"
+            [title]="section.visible ? 'Hide' : 'Show'">
+            <span class="material-icons">{{ section.visible ? 'visibility' : 'visibility_off' }}</span>
+          </button>
+          @if (section.type !== 'personal-info') {
+          <button class="icon-btn danger" (click)="removeSection(section.id, $event)" title="Remove">
+            <span class="material-icons">delete_outline</span>
+          </button>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- ADD SECTION TAB -->
+  @if (editor.sidebarTab() === 'add') {
+  <div class="tab-panel">
+    <h3 class="panel-title">Add Section</h3>
+    <div class="add-section-list">
+      @for (def of sectionDefs; track def.type) {
+      @if (def.type === 'custom') {
+      <div class="custom-section-add">
+        <input [(ngModel)]="customSectionName" placeholder="Custom section name..." class="custom-input" />
+        <button class="add-btn" (click)="addSection('custom')" [disabled]="!customSectionName.trim()">
+          <span class="material-icons">add</span>
+        </button>
+      </div>
+      } @else {
+      <button class="add-section-item" (click)="addSection(def.type, def.title)">
+        <span class="material-icons">{{ def.icon }}</span>
+        <div>
+          <strong>{{ def.title }}</strong>
+          <small>{{ def.description }}</small>
+        </div>
+        <span class="material-icons add-icon">add</span>
+      </button>
+      }
+      }
+    </div>
+  </div>
+  }
+
+  <!-- REARRANGE TAB -->
+  @if (editor.sidebarTab() === 'rearrange') {
+  <div class="tab-panel">
+    <h3 class="panel-title">Reorder Sections</h3>
+    <p class="panel-hint">Drag sections to reorder</p>
+    <div cdkDropList class="reorder-list" (cdkDropListDropped)="onDrop($event)">
+      @for (section of editor.sections(); track section.id) {
+      <div class="reorder-item" cdkDrag>
+        <span class="material-icons drag-handle" cdkDragHandle>drag_indicator</span>
+        <span>{{ section.title }}</span>
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- DESIGN TAB -->
+  @if (editor.sidebarTab() === 'design') {
+  <div class="tab-panel">
+    <h3 class="panel-title">Design</h3>
+
+    <div class="design-group">
+      <label>Page Size</label>
+      <select [value]="editor.design().pageSize || 'a4'"
+        (change)="updateDesign('pageSize', $any($event.target).value)">
+        @for (ps of config.config().pageSizeOptions; track ps.id) {
+        <option [value]="ps.id">{{ ps.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="design-group">
+      <label>Font Family</label>
+      <select [value]="editor.design().fontFamily"
+        (change)="updateDesign('fontFamily', $any($event.target).value)">
+        @for (font of config.config().fontOptions; track font) {
+        <option [value]="font">{{ font }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="design-group">
+      <label>Color Scheme</label>
+      <div class="color-presets">
+        @for (preset of config.config().colorPresets; track preset.name) {
+        <button class="color-preset" [title]="preset.name" (click)="setColorScheme(preset)">
+          <span class="color-dot" [style.background]="preset.primary"></span>
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="design-group">
+      <label>Primary Color</label>
+      <div class="color-input-row">
+        <input type="color" [value]="editor.design().primaryColor"
+          (input)="updateDesign('primaryColor', $any($event.target).value)" />
+        <input type="text" [value]="editor.design().primaryColor"
+          (change)="updateDesign('primaryColor', $any($event.target).value)" class="color-text" />
+      </div>
+    </div>
+
+    <div class="design-group">
+      <label>Heading Size: {{ editor.design().headingSize }}px</label>
+      <input type="range" min="12" max="28" [value]="editor.design().headingSize"
+        (input)="updateDesign('headingSize', +$any($event.target).value)" />
+    </div>
+
+    <div class="design-group">
+      <label>Body Size: {{ editor.design().bodySize }}px</label>
+      <input type="range" min="9" max="16" [value]="editor.design().bodySize"
+        (input)="updateDesign('bodySize', +$any($event.target).value)" />
+    </div>
+
+    <div class="design-group">
+      <label>Section Spacing: {{ editor.design().sectionSpacing }}px</label>
+      <input type="range" min="8" max="32" [value]="editor.design().sectionSpacing"
+        (input)="updateDesign('sectionSpacing', +$any($event.target).value)" />
+    </div>
+
+    <div class="design-group">
+      <label>Line Height: {{ editor.design().lineHeight }}</label>
+      <input type="range" min="1" max="2" step="0.1" [value]="editor.design().lineHeight"
+        (input)="updateDesign('lineHeight', +$any($event.target).value)" />
+    </div>
+  </div>
+  }
+
+  <!-- DOCUMENTS TAB -->
+  @if (editor.sidebarTab() === 'documents') {
+  <div class="tab-panel">
+    <h3 class="panel-title">My Documents</h3>
+    <p class="panel-hint">View and manage all your resumes</p>
+    <button class="btn-full-width" (click)="goToDocuments()">
+      <span class="material-icons">folder_open</span>
+      Go to Documents
+    </button>
+  </div>
+  }
+</div>

@@ -1,0 +1,124 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.toolbar {
+  height: 56px;
+  @include glass(0.8);
+  border-bottom: 1px solid $glass-border;
+  @include flex-between;
+  padding: 0 $space-4;
+  flex-shrink: 0;
+  z-index: $z-sticky;
+}
+
+.toolbar-left,
+.toolbar-center,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.toolbar-center {
+  flex: 1;
+  justify-content: center;
+}
+
+.logo-mini {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  background: $accent-gradient;
+  border-radius: $radius-sm;
+  text-decoration: none;
+
+  .material-icons {
+    color: white;
+    font-size: 20px;
+  }
+}
+
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.document-name {
+  background: none;
+  border: 1px solid transparent;
+  color: $text-primary;
+  font-size: $text-base;
+  font-weight: $font-semibold;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  outline: none;
+  transition: all $transition-fast;
+  max-width: 250px;
+
+  &:focus {
+    border-color: $border-accent;
+    background: $bg-tertiary;
+  }
+}
+
+.save-status {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $text-xs;
+  color: $text-muted;
+
+  .material-icons {
+    font-size: 14px;
+  }
+
+  .spin-icon {
+    animation: spin 1s linear infinite;
+  }
+}
+
+.tool-btn {
+  @include button-ghost;
+  padding: $space-2;
+  border-radius: $radius-sm;
+
+  &.disabled, &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .material-icons {
+    font-size: 20px;
+  }
+
+  &.primary {
+    background: $accent-gradient;
+    color: white;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+
+    &:hover {
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+  }
+}
+
+.btn-label {
+  font-size: $text-sm;
+  font-weight: $font-medium;
+}
+
+.zoom-label {
+  font-size: $text-xs;
+  color: $text-muted;
+  min-width: 36px;
+  text-align: center;
+}
+
+.tool-divider {
+  width: 1px;
+  height: 24px;
+  background: $border-color;
+  margin: 0 $space-1;
+}

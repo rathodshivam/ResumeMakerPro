@@ -1,0 +1,73 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: flex;
+  height: 100%;
+}
+
+.forms-panel {
+  width: 380px;
+  flex-shrink: 0;
+  border-right: 1px solid $border-color;
+  overflow-y: auto;
+  overflow-x: hidden;
+  @include scrollbar;
+  background: $bg-secondary;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+
+  &.collapsed {
+    width: 0;
+    border-right: none;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: $text-muted;
+  cursor: pointer;
+  border-radius: $radius-sm;
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: $text-primary;
+  }
+}
+
+.form-container {
+  padding: $space-5;
+}
+
+.form-header {
+  margin-bottom: $space-5;
+}
+
+.section-title-input {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 2px solid $border-color;
+  color: $text-primary;
+  font-size: $text-lg;
+  font-weight: $font-semibold;
+  padding: $space-2 0;
+  outline: none;
+  transition: border-color $transition-fast;
+
+  &:focus {
+    border-bottom-color: $accent-primary;
+  }
+}
